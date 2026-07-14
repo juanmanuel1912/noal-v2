@@ -38,7 +38,7 @@ export default function OtpScreen() {
         setError('')
         try {
             const { data } = await api.post('/auth/verify-otp', {
-                phone: `+91${phone}`,
+                phone: `+51${phone}`,
                 otp: code,
             })
 
@@ -63,7 +63,7 @@ export default function OtpScreen() {
 
     async function handleResend() {
         if (resendTimer > 0) return
-        await api.post('/auth/send-otp', { phone: `+91${phone}` })
+        await api.post('/auth/send-otp', { phone: `+51${phone}` })
         setResendTimer(30)
     }
 
@@ -78,7 +78,7 @@ export default function OtpScreen() {
                     <View className="gap-2">
                         <Text className="text-white text-4xl font-bold">Check your SMS</Text>
                         <Text className="text-zinc-400 text-base">
-                            We sent a 6-digit code to +91 {phone}
+                            We sent a 6-digit code to +51 {phone}
                         </Text>
                     </View>
 

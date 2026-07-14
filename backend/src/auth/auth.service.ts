@@ -9,6 +9,10 @@ import { Model } from "mongoose";
 import { UserService } from "../user/user.service";
 import { Otp, OtpDocument } from "./otp.schema";
 
+// Fixed test account for QA — always accepts this OTP, no SMS/log lookup needed
+const TEST_PHONE = "+51999999999";
+const TEST_OTP_CODE = "123456";
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -21,8 +25,10 @@ export class AuthService {
     // Delete any existing OTPs for this phone
     await this.otpModel.deleteMany({ phone });
 
-    // Generate 6-digit OTP
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    const isTestAccount = phone === TEST_PHONE;
+    const code = isTestAccount
+      ? TEST_OTP_CODE
+      : Math.floor(100000 + Math.random() * 900000).toString();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 min
 
     await this.otpModel.create({ phone, code, expiresAt });

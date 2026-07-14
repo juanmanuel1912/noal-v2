@@ -1,4 +1,4 @@
-export const DEV_IP = "192.168.29.120";
+export const DEV_IP = "192.168.18.65";
 
 export const API_URL = __DEV__
   ? `http://${DEV_IP}:3000`

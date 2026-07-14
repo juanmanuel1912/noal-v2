@@ -11,13 +11,13 @@ export default function PhoneScreen() {
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState('')
 
-    const isValid = phone.replace(/\s/g, '').length === 10
+    const isValid = phone.replace(/\s/g, '').length === 9
 
     async function handleSendOtp() {
         setError('')
         setLoading(true)
         try {
-            await api.post('/auth/send-otp', { phone: `+91${phone}` })
+            await api.post('/auth/send-otp', { phone: `+51${phone}` })
             router.push({ pathname: '/(auth)/otp', params: { phone } })
         } catch (e: any) {
             setError(e?.response?.data?.message ?? 'Something went wrong')
@@ -46,16 +46,16 @@ export default function PhoneScreen() {
                     <View className="gap-4">
                         <View className="flex-row items-center gap-3">
                             <View className="bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-4">
-                                <Text className="text-white text-base">🇮🇳 +91</Text>
+                                <Text className="text-white text-base">🇵🇪 +51</Text>
                             </View>
                             <View className="flex-1">
                                 <Input
                                     value={phone}
                                     onChangeText={(t) => {
-                                        setPhone(t.replace(/\D/g, '').slice(0, 10))
+                                        setPhone(t.replace(/\D/g, '').slice(0, 9))
                                         setError('')
                                     }}
-                                    placeholder="98765 43210"
+                                    placeholder="987 654 321"
                                     keyboardType="phone-pad"
                                     error={error}
                                 />
