@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000/matches/mine --max-time 5)",
+      "Bash(bash \"C:\\\\Users\\\\JUAN\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\d--NOAL-app-date-v2\\\\07f7b805-5f8b-4b19-a042-1a35bb5f6fd6\\\\scratchpad\\\\e2e_review.sh\")"
+    ]
+  }
+}

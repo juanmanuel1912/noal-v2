@@ -1,24 +1,23 @@
 import { Module } from "@nestjs/common";
-import { ConfigModule, ConfigService } from "@nestjs/config";
-import { MongooseModule } from "@nestjs/mongoose";
+import { ConfigModule } from "@nestjs/config";
+import { AdminModule } from "./admin/admin.module";
 import { AuthModule } from "./auth/auth.module";
-import { ChatModule } from "./chat/chat.module";
+import { PrismaModule } from "./common/prisma.module";
+import { InvitationModule } from "./invitation/invitation.module";
 import { MatchModule } from "./match/match.module";
-import { UserModule } from "./user/user.module";
+import { ProfileModule } from "./profile/profile.module";
+import { RestaurantModule } from "./restaurant/restaurant.module";
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
-    MongooseModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        uri: config.getOrThrow<string>("MONGODB_URI"),
-      }),
-    }),
+    PrismaModule,
     AuthModule,
-    UserModule,
+    ProfileModule,
+    RestaurantModule,
+    InvitationModule,
     MatchModule,
-    ChatModule,
+    AdminModule,
   ],
 })
 export class AppModule {}

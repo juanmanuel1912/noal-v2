@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#00714d",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#84fd64",
+                    "primary-fixed-dim": "#ffb0cd",
+                    "on-background": "#151c27",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#3e0022",
+                    "secondary": "#006c49",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#e7eefe",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary-container": "#f8ffef",
+                    "secondary-fixed": "#6ffbbe",
+                    "primary-fixed": "#ffd9e4",
+                    "primary-container": "#d23284",
+                    "on-tertiary-fixed-variant": "#0d5300",
+                    "background": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "surface-container-high": "#e2e8f8",
+                    "tertiary": "#136b00",
+                    "surface-variant": "#dce2f3",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-container-highest": "#dce2f3",
+                    "primary": "#b10e6b",
+                    "on-surface": "#151c27",
+                    "outline-variant": "#debec8",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#ffb0cd",
+                    "tertiary-container": "#1b8700",
+                    "surface-dim": "#d3daea",
+                    "on-secondary-fixed": "#002113",
+                    "surface-tint": "#b4136d",
+                    "outline": "#8b7079",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#68e04b",
+                    "on-tertiary-fixed": "#022100",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-container-low": "#f0f3ff",
+                    "inverse-surface": "#2a313d",
+                    "secondary-container": "#6cf8bb",
+                    "on-surface-variant": "#574048",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#8c0053",
+                    "on-primary-container": "#fffbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "12px",
+                    "lg": "12px",
+                    "xl": "16px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "md": "16px",
+                    "base": "4px",
+                    "sm": "12px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "caption": ["Inter"],
+                    "body": ["Inter"],
+                    "subheading": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .active-scale:active { transform: scale(0.95); transition: transform 0.15s ease; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+<!-- Top AppBar (from JSON Guidance) -->
+<header class="bg-surface dark:bg-on-background flex items-center justify-between px-container-margin h-14 w-full sticky top-0 z-50">
+<div class="flex items-center gap-xs">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-high transition-colors text-primary active:scale-95 duration-150">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-[18px] font-bold text-on-surface">Detalles de la Invitación</h1>
+</div>
+<button class="p-2 text-on-surface-variant hover:opacity-80 active:scale-95 transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<main class="flex-grow px-container-margin py-lg pb-xl max-w-lg mx-auto w-full">
+<!-- Restaurant Bento Header -->
+<section class="space-y-md">
+<div class="relative overflow-hidden rounded-xl shadow-lg h-72 group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A lush, high-end botanical-themed restaurant interior with hanging vines and warm amber ambient lighting. Velvet emerald chairs surround marble tables set with elegant glassware. The atmosphere is cozy and romantic, featuring soft bokeh from fairy lights in the background. High-quality photography with a vibrant color palette of deep greens and warm gold accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0q1u9ql1TJUKM-efUBrbYX9hmyeOdCS3mJHqkbECvfBliutVkFMnHtaJ6X0MHRAISSZ0mXtOuYz0SeKpioTUotZv0v1wr2wBZbc4HQcLnPoYGsLL0mOgUQy63lYaVgVFuDKZMDpyG2WBJ2T1a2hEk2VUSGl5tfn67ogQM3SHq9C5ODvluZkJLBHzZ4SqrCs3OgEBVrLK6k6WhEsAHnrmB22o1x_XrgptpueN3McYGo2XO_ESMOjsHYWQDouUwasKTtTQFMCG1nmU')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-md w-full">
+<span class="inline-block px-3 py-1 rounded-full bg-primary text-white text-[12px] font-bold uppercase tracking-wider mb-xs">Cena Romántica</span>
+<h2 class="text-white font-headline-lg-mobile text-[24px] font-black leading-tight">Terraza del Sol</h2>
+<div class="flex items-center text-white/90 gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<p class="text-caption">Calle de la Victoria, 45, Madrid</p>
+</div>
+</div>
+</div>
+<!-- Info Grid -->
+<div class="grid grid-cols-2 gap-sm">
+<!-- Date Card -->
+<div class="bg-surface-container-low p-md rounded-lg flex flex-col items-center justify-center text-center shadow-sm border border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-xs">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<span class="font-caption text-on-surface-variant text-[12px]">FECHA</span>
+<p class="font-subheading text-[16px] text-on-surface">Viernes, 24 Oct</p>
+</div>
+<!-- Time Card -->
+<div class="bg-surface-container-low p-md rounded-lg flex flex-col items-center justify-center text-center shadow-sm border border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container mb-xs">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<span class="font-caption text-on-surface-variant text-[12px]">HORA</span>
+<p class="font-subheading text-[16px] text-on-surface">20:30 PM</p>
+</div>
+<!-- Distance Card -->
+<div class="bg-surface-container-low p-md rounded-lg flex flex-col items-center justify-center text-center shadow-sm border border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed-dim flex items-center justify-center text-on-tertiary-fixed-variant mb-xs">
+<span class="material-symbols-outlined">map</span>
+</div>
+<span class="font-caption text-on-surface-variant text-[12px]">DISTANCIA</span>
+<p class="font-subheading text-[16px] text-on-surface">2.4 km de ti</p>
+</div>
+<!-- Match Card -->
+<div class="bg-surface-container-low p-md rounded-lg flex flex-col items-center justify-center text-center shadow-sm border border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mb-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="font-caption text-on-surface-variant text-[12px]">AFINIDAD</span>
+<p class="font-subheading text-[16px] text-on-surface">94% Match</p>
+</div>
+</div>
+<!-- Profile Snippet -->
+<div class="bg-white p-md rounded-lg shadow-sm border border-outline-variant/20 flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a beautiful woman with a warm, friendly smile, her hair glowing in sunset light. She is wearing a stylish casual outfit. The background is a soft-focus urban park. Studio-quality portraiture with natural tones and vibrant energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnzbEwqRRV1Gf2ftBeiXo6zMv6SOW1MCGir3UCymn2Eh0C9B2OAV_5ARlaj1v17cisVUQckfpJieTNhHD0aLzWe5w-1iXQrYm2yPWZguOWVl2fuVDFbwNaKYUnajBv7Dymwou3NPsj4zbBIDTQ4NvButFw8k8Qlh7QKpnR-yL7glDo6HvWLgGTkj9TeURpiVqzWMPkKYFAtTKso3Z-ppxmdGtq4KAFzLO2EJ8SJPAjFoJff8Vy8BOVJ8-Z0SosB9QQgD1HIjTz5H8"/>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Invitación de Elena</h3>
+<p class="text-caption text-on-surface-variant">"Me encanta este sitio, ¡tienen el mejor sushi!"</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">chevron_right</span>
+</div>
+<!-- Menu Preview / Tags -->
+<div class="pt-sm">
+<h4 class="font-bold text-on-surface mb-xs px-1">Lo que encontrarás:</h4>
+<div class="flex flex-wrap gap-xs">
+<span class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-caption flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">restaurant</span> Cocina Fusión
+                    </span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-caption flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">wine_bar</span> Coctelería
+                    </span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-caption flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">music_note</span> Música en vivo
+                    </span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Area -->
+<div class="sticky bottom-0 bg-surface/80 backdrop-blur-md px-container-margin py-md pb-safe border-t border-outline-variant/10">
+<button class="w-full h-14 bg-primary text-white rounded-xl font-bold text-[18px] shadow-lg shadow-primary/20 active-scale flex items-center justify-center gap-sm transition-all hover:bg-primary-container">
+            Me interesa
+            <span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<!-- Hidden Map Element (Data Location Request) -->
+<div class="hidden" data-location="Madrid, Spain" style=""></div>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+<style>
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-effect 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple-effect {
+            to { transform: scale(4); opacity: 0; }
+        }
+    </style>
+</body></html>

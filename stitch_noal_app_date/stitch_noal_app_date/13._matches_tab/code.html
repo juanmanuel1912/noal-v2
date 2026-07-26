@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Matches - NOAL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "tertiary": "#136b00",
+                    "on-background": "#151c27",
+                    "primary-fixed": "#ffd9e4",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#022100",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-primary": "#ffb0cd",
+                    "inverse-surface": "#2a313d",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#574048",
+                    "primary": "#b10e6b",
+                    "surface-variant": "#dce2f3",
+                    "tertiary-fixed": "#84fd64",
+                    "inverse-on-surface": "#ebf1ff",
+                    "primary-fixed-dim": "#ffb0cd",
+                    "outline-variant": "#debec8",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#3e0022",
+                    "on-tertiary-fixed-variant": "#0d5300",
+                    "surface-dim": "#d3daea",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary": "#006c49",
+                    "on-surface": "#151c27",
+                    "surface-container-high": "#e2e8f8",
+                    "surface-container": "#e7eefe",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#f8ffef",
+                    "tertiary-container": "#1b8700",
+                    "tertiary-fixed-dim": "#68e04b",
+                    "primary-container": "#d23284",
+                    "on-primary-container": "#fffbff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#002113",
+                    "surface-tint": "#b4136d",
+                    "on-primary-fixed-variant": "#8c0053",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline": "#8b7079",
+                    "background": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "container-margin": "20px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body": ["Inter"],
+                    "subheading": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .match-card:active {
+            transform: scale(0.96);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-background flex items-center justify-between px-container-margin h-14 w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer active:scale-95 transition-transform duration-150">arrow_back</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary dark:text-primary-fixed">NOAL</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-outline-variant hover:opacity-80 transition-opacity">tune</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-container-margin pt-md">
+<!-- Section Header -->
+<div class="flex flex-col mb-lg">
+<h2 class="font-subheading text-subheading text-on-surface mb-base">Your Matches</h2>
+<p class="font-body text-body text-on-surface-variant">Connect with people who shared your vibe.</p>
+</div>
+<!-- Bento-style Match Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter">
+<!-- Match Item 1 (New Message) -->
+<div class="match-card relative group transition-all duration-300">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-sm bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a charismatic young woman with a warm smile, set against a soft blush pink backdrop. The lighting is high-key and flattering, emphasizing a friendly and approachable social vibe. She has stylish accessories and modern attire that aligns with a high-energy, contemporary urban lifestyle. Professional photography style with shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8yx5oKGHMoqvPuy1N9mJqXMF_Nan57kfGYumKm24dRRHQg0PIRdmdiuCGlsk5Iomdn8Q0OJw1cE8nBlonEGYN1aWG1nBTjiJxl1W_1lyCdF1Adqu3y-_96G9jn2WGtHxiQsrvV7y8ycsZY268-W3tCSO_kAWmUrqCyoCUU_gyAH6zerPL7JawGOBKvB2uRMlsnEKGUoNHkZwQoda2-DvM3QArUWer6WBhrViVYAyPCsYvzLszwqtJJMZKLjzHjByN_-NXncteUv0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<!-- Notification Badge -->
+<div class="absolute top-3 right-3 h-4 w-4 bg-primary rounded-full border-2 border-white animate-pulse"></div>
+<div class="absolute bottom-3 left-3 right-3">
+<p class="text-white font-bold text-body truncate">Sophie, 24</p>
+<div class="flex items-center gap-xs mt-1">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-white/80 text-[10px] font-medium uppercase tracking-wider">New Message</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Match Item 2 -->
+<div class="match-card relative group transition-all duration-300">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-sm bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="A candid lifestyle shot of a stylish man sitting in a brightly lit modern cafe with minimalist white furniture. He is looking away from the camera, exuding a confident and relaxed mood. The overall aesthetic is clean, bright, and vibrant, featuring soft natural sunlight and a sophisticated pink and white color palette. Cinematic lighting and sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKuIi2wlj-N8lME6RzByBnZj-4npSYp7ekSKK3zVwc_MKFLP6QpdYNxODE0kmRizeSHta6OTLBVYdmL3U2Lsj3hRO4ytNiH1Vcbzy-2tIbGaY4CzylaNElBL0zlAmn5G2CQZUMthU9CBDnP6KfhKkkpyjJSVgHLKlwl8M-5ff5-STkpt33yfeYVRuWav03WyZrnVtAbS0UmiyogZ-1Ex9wh6mFyQNrfwopAoC5Nn0ahG8ZFGlX-gDDhlcGgCaIlkpQKl6Y1m6HAlY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3">
+<p class="text-white font-bold text-body truncate">Marcus, 28</p>
+<p class="text-white/70 text-[10px] font-medium uppercase tracking-wider">2 miles away</p>
+</div>
+</div>
+</div>
+<!-- Match Item 3 (New Message) -->
+<div class="match-card relative group transition-all duration-300">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-sm bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="A close-up artistic portrait of an elegant person with expressive eyes, illuminated by soft neon pink and white light in a dark, minimalist setting. The mood is celebratory and intimate, perfect for a high-end social networking app. The image has a polished, professional finish with vibrant color accents and clean compositions. 8k resolution, photorealistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy6We5Gd7zMukE5lyIbMw3TxTIc4G_d8RlZ1GF9-r0gaaYs5aYmqo2eeNvCZ7Wa_tRvecKp7sJHcP1-GzqI2YCuko5k_U2EE1crkn9ZFhP_pMxzWApRtTMOHcV9OY6PQuJ8C4_0By_SVBf4xEOIx_3mZFdrHuC2HzRY1wHOLw_GPDzdCZ7MXPmq1RAanbZ0vO7rbmAUHMR2Xa2uq1oXSM8kgXYUyYkNOuECOX4HRgDAPrY0LsFpwxG1eHWkWLgIBua9kdJOfRoiMs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute top-3 right-3 h-4 w-4 bg-primary rounded-full border-2 border-white"></div>
+<div class="absolute bottom-3 left-3 right-3">
+<p class="text-white font-bold text-body truncate">Jordan, 26</p>
+<div class="flex items-center gap-xs mt-1">
+<span class="text-white/80 text-[10px] font-medium uppercase tracking-wider">Replied 5m ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Match Item 4 -->
+<div class="match-card relative group transition-all duration-300">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-sm bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="An energetic outdoors portrait of a young woman laughing in a lush green park during golden hour. The warm sunlight creates a dreamy, inviting atmosphere. She is wearing fashionable streetwear. The style is modern, vibrant, and social-first, capturing a moment of genuine joy and connection. High contrast and rich textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDkrTkhfgSGls6OY5xDJoQ2Ve7ryUGCenRhdkgWOSaCHLUYzVRJMK1y_rKu-0Roe3rlmvXPa8GwoNRagAblbwYoUuN50ipNVChwOIMoTYMGJQBAWXiGKPZPCmZRqHBWoQA3xae0AGaxwWHId2brzj9_q_ME2cmf9YzDSXu0nZR-A7klCZHEC5_qYrHhIoTDjzq0Yja8qHq_FA6kuwImPN5q1YmKwGWMpEB_QPPAfeCGL06trvwqTNepuFEjrez3zpCtiQ8SVyut3Y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3">
+<p class="text-white font-bold text-body truncate">Elena, 23</p>
+<p class="text-white/70 text-[10px] font-medium uppercase tracking-wider">Active Today</p>
+</div>
+</div>
+</div>
+<!-- Match Item 5 -->
+<div class="match-card relative group transition-all duration-300">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-sm bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="A modern lifestyle portrait of a man in a minimalist art gallery, standing before a large abstract canvas with pink and gold tones. He is dressed in high-end casual attire. The lighting is sophisticated and directional, creating a premium and cultured vibe. The color palette is cohesive with the app's brand, using clean whites and bold accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQlqljbFwHbPFJsrLqm5s6aUhOOfTlMPzt08tS6Ke6VcLjJYy4KlkPA4lqMZ-hdIl5QdjCheGy7ycvONdP8ZT4Grx2DPr5wUyvmRRkq3Q1H3CMg5rFoPd0PeEqtTdkrtnIxYhWwIddn-jjx_IUNxaham4dOVOQkGOG9kMqR-LlINofs-RWnirWFNtGiKMTKv4TNTQe3PzXsvwUwmIttaEmW0Ektsa26BvZ-t9ZaQ5PwiJS0YFS70bG7ItNracSX3jrhX2gURMvCTk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3">
+<p class="text-white font-bold text-body truncate">Julian, 29</p>
+<p class="text-white/70 text-[10px] font-medium uppercase tracking-wider">Museum goer</p>
+</div>
+</div>
+</div>
+<!-- Match Item 6 (New Message) -->
+<div class="match-card relative group transition-all duration-300">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-sm bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="A vibrant studio headshot of a woman with braided hair and colorful makeup, looking directly at the camera with a playful expression. The background is a crisp, bright white. High-energy lighting and bold pink accents in her outfit create a festive and inviting look. Commercial photography style, sharp and clean." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfoKWeVFGnATYtvkpK_7DOYFVWIiKiUscisRrwn-3zDWwVe5sEnbUGhYWKIWyjJHw8UZ--vIQ44uGOXW3uI4RugcIN-cTBp5aCDWgLDvFHOk46YjlSydTtJbCfbm4Un3B6P2Lft_94GR6FDSM5Eu_jT-ZFlTlse8BkSxiy_3dordK2VYT0nu8YeCaBoIPCBeKpR72mZX-pFq_9uF9j-nGCJIPDXUbibd46sHGn2yk5v3zVF_W10f-ttnYjWs-hTjoUsH2tAmsiobs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute top-3 right-3 h-4 w-4 bg-primary rounded-full border-2 border-white"></div>
+<div class="absolute bottom-3 left-3 right-3">
+<p class="text-white font-bold text-body truncate">Aria, 25</p>
+<div class="flex items-center gap-xs mt-1">
+<span class="text-white/80 text-[10px] font-medium uppercase tracking-wider">Sent a GIF</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Suggestion Section -->
+<div class="mt-xl bg-primary-fixed p-lg rounded-xl flex items-center justify-between">
+<div>
+<h3 class="font-subheading text-body font-bold text-on-primary-fixed">Keep the momentum!</h3>
+<p class="text-caption text-on-primary-fixed-variant mt-1">You have 4 unread messages waiting.</p>
+</div>
+<button class="bg-primary text-white px-md py-sm rounded-full font-bold text-caption shadow-lg active:scale-95 transition-transform">
+                Chat Now
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/80 dark:bg-on-background/80 backdrop-blur-md shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<!-- Discovery -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl px-4 py-2 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-caption text-caption mt-1">Discovery</span>
+</a>
+<!-- Invites -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl px-4 py-2 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-caption text-caption mt-1">Invites</span>
+</a>
+<!-- Matches (ACTIVE) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl px-4 py-2 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined fill-icon" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-caption text-caption mt-1">Matches</span>
+<div class="w-1 h-1 bg-primary rounded-full mt-0.5"></div>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl px-4 py-2 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-caption text-caption mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for match cards
+        document.querySelectorAll('.match-card').forEach(card => {
+            card.addEventListener('click', () => {
+                // Flash effect for interactivity
+                card.style.opacity = '0.7';
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                }, 100);
+            });
+        });
+
+        // Subtle parallax or scroll effect could be added here
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body></html>

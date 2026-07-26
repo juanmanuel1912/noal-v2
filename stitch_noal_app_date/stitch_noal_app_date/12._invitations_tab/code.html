@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Invites - NOAL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "tertiary": "#136b00",
+                    "on-background": "#151c27",
+                    "primary-fixed": "#ffd9e4",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#022100",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-primary": "#ffb0cd",
+                    "inverse-surface": "#2a313d",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#574048",
+                    "primary": "#b10e6b",
+                    "surface-variant": "#dce2f3",
+                    "tertiary-fixed": "#84fd64",
+                    "inverse-on-surface": "#ebf1ff",
+                    "primary-fixed-dim": "#ffb0cd",
+                    "outline-variant": "#debec8",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#3e0022",
+                    "on-tertiary-fixed-variant": "#0d5300",
+                    "surface-dim": "#d3daea",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary": "#006c49",
+                    "on-surface": "#151c27",
+                    "surface-container-high": "#e2e8f8",
+                    "surface-container": "#e7eefe",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#f8ffef",
+                    "tertiary-container": "#1b8700",
+                    "tertiary-fixed-dim": "#68e04b",
+                    "primary-container": "#d23284",
+                    "on-primary-container": "#fffbff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#002113",
+                    "surface-tint": "#b4136d",
+                    "on-primary-fixed-variant": "#8c0053",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline": "#8b7079",
+                    "background": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "container-margin": "20px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body": ["Inter"],
+                    "subheading": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-border {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #b10e6b;
+            border-radius: 3px 3px 0 0;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-container-margin h-14 w-full sticky top-0 z-50 bg-surface dark:bg-on-background">
+<div class="flex items-center gap-md">
+<button class="Active: scale-95 transition-transform duration-150 hover:opacity-80">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary dark:text-primary-fixed">Invites</h1>
+</div>
+<button class="Active: scale-95 transition-transform duration-150 hover:opacity-80">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">more_vert</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-screen-md mx-auto">
+<!-- Tab Navigation -->
+<nav class="flex w-full border-b border-outline-variant/30 sticky top-14 bg-surface/90 backdrop-blur-md z-40">
+<button class="relative flex-1 py-4 font-subheading text-body text-primary font-bold transition-colors" id="tab-received" onclick="switchTab('received')">
+                Received
+                <div class="active-tab-border" id="indicator-received"></div>
+</button>
+<button class="relative flex-1 py-4 font-subheading text-body text-on-surface-variant font-medium transition-colors" id="tab-sent" onclick="switchTab('sent')">
+                Sent
+                <div class="active-tab-border hidden" id="indicator-sent"></div>
+</button>
+</nav>
+<!-- Search & Filter Bar -->
+<div class="px-container-margin py-md">
+<div class="flex items-center bg-surface-container-low border border-outline-variant/50 rounded-xl px-md py-sm gap-sm">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body w-full placeholder:text-outline-variant" placeholder="Search invitations..." type="text"/>
+<span class="material-symbols-outlined text-outline">tune</span>
+</div>
+</div>
+<!-- Invitations List -->
+<div class="px-container-margin space-y-md" id="list-container">
+<!-- Row 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center gap-md animate-in fade-in slide-in-from-bottom-4 duration-500">
+<div class="relative w-14 h-14 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-full" data-alt="A professional headshot of a young woman with a warm, inviting smile, shot in a high-key studio setting with soft pink and white ambient lighting. She has a modern, chic aesthetic with clean lines and a vibrant energy that aligns with a social event app. The background is a soft, blurred gradient of magenta and light blue, creating a premium depth effect." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSqxIgGCwFQmxZTNgihL4vHL5-CdPAkR-IJlJvDMDa7XQLfCSpy7S3RKIhlEL7tjGACnc1_7XCOlxTfyCotW1i8J-v11jWVefaJ4icYiKwFK2rzIK_ZkWPBEsjD10eeAjQtIAXubL_ixuxsr-PFivujoafvBWoN02oHApDN5gzip537MVenl8izEQweX2SVLrs9IRRAtFWhzVzId4-Ax7Za2ZCTdG-Tx3G2t4N1TVE9jR0VRxaTJpd-ktSlMFxxBjwvBR8dcbWbGk"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary-container p-1 rounded-full border-2 border-surface">
+<span class="material-symbols-outlined text-[14px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">celebration</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-subheading text-body font-bold text-on-surface truncate">Sarah Jenkins</h3>
+<span class="text-[12px] font-caption text-outline-variant">2h ago</span>
+</div>
+<p class="text-on-surface-variant text-caption line-clamp-1">Invited you to: <span class="text-primary font-semibold">Rooftop Sunset Mix</span></p>
+<div class="mt-xs flex gap-xs">
+<button class="bg-primary text-on-primary px-md py-1.5 rounded-lg text-caption font-bold hover:opacity-90 transition-all active:scale-95">Accept</button>
+<button class="bg-surface-variant text-on-surface-variant px-md py-1.5 rounded-lg text-caption font-bold hover:bg-outline-variant/20 transition-all active:scale-95">Decline</button>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center gap-md animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
+<div class="relative w-14 h-14 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-full" data-alt="A portrait of a stylish young man with a creative, modern look, wearing contemporary glasses and a minimalist white t-shirt. The lighting is directional and dramatic, casting soft shadows that emphasize a high-end, urban social atmosphere. The color palette features deep blues and pops of neon pink, reflecting a vibrant corporate-social hybrid design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArck8DOIs-QzAgzeCHeYUlx7xAYs_kMzsPYsTjcq3mfmmemvcyj7Rl4l0M1JTbRLq4hPoO5E7iuQnYzLlDdw3FfOn41DVSfrNbmQWN4bG_dp6asXIUvB_oA4K1W7IMWDE-kJRMiLfV4JG4pSI0lJooecwqG2sc5I4LmeHRZfhmGblsxbvSz6wrpjhkTGwk1TmNEmhBc-SMyMNWGnAs_eLMynSWmLa5AsL8Pm_Qdf0Ndc3Dn7h7ggKwfQdupDBoc7UAPtCMy2WkWpo"/>
+<div class="absolute -bottom-1 -right-1 bg-tertiary-container p-1 rounded-full border-2 border-surface">
+<span class="material-symbols-outlined text-[14px] text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-subheading text-body font-bold text-on-surface truncate">Marcus Chen</h3>
+<span class="text-[12px] font-caption text-outline-variant">5h ago</span>
+</div>
+<p class="text-on-surface-variant text-caption line-clamp-1">Invited you to: <span class="text-primary font-semibold">Omakase Dinner Club</span></p>
+<div class="mt-xs flex gap-xs">
+<button class="bg-primary text-on-primary px-md py-1.5 rounded-lg text-caption font-bold hover:opacity-90 transition-all active:scale-95">Accept</button>
+<button class="bg-surface-variant text-on-surface-variant px-md py-1.5 rounded-lg text-caption font-bold hover:bg-outline-variant/20 transition-all active:scale-95">Decline</button>
+</div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center gap-md animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
+<div class="relative w-14 h-14 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-full" data-alt="A candid, high-energy photo of a group of friends laughing, captured with a professional shallow depth of field. The lighting is warm and golden, suggesting a late afternoon outdoor gathering. The aesthetic is clean and vibrant, with a focus on human connection and celebratory moods, using the brand's primary pink and soft white tones to frame the composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSYXD-n000QqYjj_BaSGhtDKwrno7F9JoFj_YEjrpnVX2RvtaifBYRZ5XWciU_gI2DCnASZglaUb_36uekKAQ486zKYgu2zQa7rJJzCrwsfGlTeMkxhd6Z2u7s4G1O-tORQexaenJOsJmDYRPfgl60MSQTM0eKx2Pqs2usulbNCEBCjleabhgoWqLb82H45IosxucGAIaBhkH6QycNMjGcFcjNrYDlfPYFaKmrqxILlBvE5MnRbHLfTidBBYAHg_mLKJS4uNnDcbM"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-subheading text-body font-bold text-on-surface truncate">Tech Meetup Group</h3>
+<span class="text-[12px] font-caption text-outline-variant">Yesterday</span>
+</div>
+<p class="text-on-surface-variant text-caption line-clamp-1">Group Invite: <span class="text-primary font-semibold">UI/UX Design Jam</span></p>
+<div class="mt-xs flex gap-xs">
+<button class="bg-primary text-on-primary px-md py-1.5 rounded-lg text-caption font-bold hover:opacity-90 transition-all active:scale-95">Accept</button>
+<button class="bg-surface-variant text-on-surface-variant px-md py-1.5 rounded-lg text-caption font-bold hover:bg-outline-variant/20 transition-all active:scale-95">Decline</button>
+</div>
+</div>
+</div>
+<!-- Empty State Suggestion (Hidden by default, shown if no results) -->
+<div class="hidden flex-col items-center justify-center py-20 text-center" id="empty-state">
+<span class="material-symbols-outlined text-outline-variant text-[64px] mb-md">mail_outline</span>
+<h3 class="font-subheading text-body font-bold text-on-surface">No invites yet</h3>
+<p class="text-on-surface-variant text-caption mt-xs max-w-[240px]">When someone invites you to an event, they'll show up here.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/80 dark:bg-on-background/80 backdrop-blur-md shadow-lg shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl p-2 transition-all duration-200 Active: scale-90" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-caption text-caption">Discovery</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl p-2 transition-all duration-200 Active: scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mail</span>
+<span class="font-caption text-caption">Invites</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl p-2 transition-all duration-200 Active: scale-90" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-caption text-caption">Matches</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl p-2 transition-all duration-200 Active: scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-caption text-caption">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-24 right-container-margin w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:bg-primary-container transition-all active:scale-90 z-40">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<script>
+        function switchTab(type) {
+            const receivedBtn = document.getElementById('tab-received');
+            const sentBtn = document.getElementById('tab-sent');
+            const receivedIndicator = document.getElementById('indicator-received');
+            const sentIndicator = document.getElementById('indicator-sent');
+            const container = document.getElementById('list-container');
+
+            if (type === 'received') {
+                receivedBtn.classList.replace('text-on-surface-variant', 'text-primary');
+                receivedBtn.classList.add('font-bold');
+                sentBtn.classList.replace('text-primary', 'text-on-surface-variant');
+                sentBtn.classList.remove('font-bold');
+                receivedIndicator.classList.remove('hidden');
+                sentIndicator.classList.add('hidden');
+                
+                // Content for Received
+                container.innerHTML = `
+                    <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center gap-md animate-in fade-in duration-300">
+                        <div class="w-14 h-14 flex-shrink-0"><img src="placeholder" data-alt="A professional headshot of a young woman with a warm, inviting smile, shot in a high-key studio setting with soft pink and white ambient lighting. The aesthetic is clean and modern." class="w-full h-full object-cover rounded-full"></div>
+                        <div class="flex-1">
+                            <h3 class="font-subheading text-body font-bold">Sarah Jenkins</h3>
+                            <p class="text-on-surface-variant text-caption">Invited you to Rooftop Sunset Mix</p>
+                            <div class="mt-xs flex gap-xs">
+                                <button class="bg-primary text-on-primary px-md py-1.5 rounded-lg text-caption font-bold">Accept</button>
+                                <button class="bg-surface-variant text-on-surface-variant px-md py-1.5 rounded-lg text-caption font-bold">Decline</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                sentBtn.classList.replace('text-on-surface-variant', 'text-primary');
+                sentBtn.classList.add('font-bold');
+                receivedBtn.classList.replace('text-primary', 'text-on-surface-variant');
+                receivedBtn.classList.remove('font-bold');
+                sentIndicator.classList.remove('hidden');
+                receivedIndicator.classList.add('hidden');
+
+                // Content for Sent
+                container.innerHTML = `
+                    <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center gap-md animate-in fade-in duration-300">
+                        <div class="w-14 h-14 flex-shrink-0"><img src="placeholder" data-alt="A portrait of a stylish young man with a creative look, wearing contemporary glasses and a minimalist white t-shirt. High-end lighting for an urban social vibe." class="w-full h-full object-cover rounded-full"></div>
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <h3 class="font-subheading text-body font-bold">David Wilson</h3>
+                                <span class="bg-secondary-container/30 text-on-secondary-fixed text-[10px] px-2 py-0.5 rounded-full font-bold">SENT</span>
+                            </div>
+                            <p class="text-on-surface-variant text-caption">You sent an invite for Morning Coffee Run</p>
+                            <p class="text-outline-variant text-[11px] mt-1">Pending response • Sent yesterday</p>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest/50 rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.02)] flex items-center gap-md opacity-70">
+                        <div class="w-14 h-14 flex-shrink-0"><img src="placeholder" data-alt="A portrait of a cheerful person at an outdoor park, warm natural sunlight, brand cohesive soft tones." class="w-full h-full object-cover rounded-full grayscale"></div>
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <h3 class="font-subheading text-body font-bold">Elena Rodriguez</h3>
+                                <span class="bg-outline-variant/20 text-outline text-[10px] px-2 py-0.5 rounded-full font-bold">DECLINED</span>
+                            </div>
+                            <p class="text-on-surface-variant text-caption">Wine Tasting Saturday</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body></html>

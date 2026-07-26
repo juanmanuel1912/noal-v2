@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "tertiary": "#136b00",
+                    "on-background": "#151c27",
+                    "primary-fixed": "#ffd9e4",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#022100",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-primary": "#ffb0cd",
+                    "inverse-surface": "#2a313d",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#574048",
+                    "primary": "#b10e6b",
+                    "surface-variant": "#dce2f3",
+                    "tertiary-fixed": "#84fd64",
+                    "inverse-on-surface": "#ebf1ff",
+                    "primary-fixed-dim": "#ffb0cd",
+                    "outline-variant": "#debec8",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#3e0022",
+                    "on-tertiary-fixed-variant": "#0d5300",
+                    "surface-dim": "#d3daea",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary": "#006c49",
+                    "on-surface": "#151c27",
+                    "surface-container-high": "#e2e8f8",
+                    "surface-container": "#e7eefe",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#f8ffef",
+                    "tertiary-container": "#1b8700",
+                    "tertiary-fixed-dim": "#68e04b",
+                    "primary-container": "#d23284",
+                    "on-primary-container": "#fffbff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#002113",
+                    "surface-tint": "#b4136d",
+                    "on-primary-fixed-variant": "#8c0053",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline": "#8b7079",
+                    "background": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "container-margin": "20px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body": ["Inter"],
+                    "subheading": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+        }
+        .progress-segment {
+            height: 4px;
+            border-radius: 9999px;
+            flex-grow: 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- Top Progress Bar (No Header/Nav as per Destination Rule for Onboarding) -->
+<div class="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-sm px-container-margin pt-6 pb-4">
+<div class="max-w-md mx-auto flex gap-2">
+<!-- Active Segment (1/7) -->
+<div class="progress-segment bg-primary"></div>
+<!-- Inactive Segments -->
+<div class="progress-segment bg-outline-variant/30"></div>
+<div class="progress-segment bg-outline-variant/30"></div>
+<div class="progress-segment bg-outline-variant/30"></div>
+<div class="progress-segment bg-outline-variant/30"></div>
+<div class="progress-segment bg-outline-variant/30"></div>
+<div class="progress-segment bg-outline-variant/30"></div>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col px-container-margin pt-32 pb-container-margin max-w-md mx-auto w-full">
+<!-- Back Button (Optional but common in onboarding) -->
+<button class="w-10 h-10 flex items-center justify-center -ml-2 mb-6 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex-grow">
+<!-- Header -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-xs">
+                What's your name?
+            </h1>
+<p class="font-body text-body text-on-surface-variant mb-xl">
+                Let's start with how you'd like to be called at events.
+            </p>
+<!-- Input Section with Tonal Layering -->
+<div class="relative group">
+<input class="w-full h-14 px-4 bg-surface-container-lowest border border-outline-variant rounded-xl font-body text-body text-on-surface focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 outline-none shadow-sm group-hover:shadow-md" id="user_name" placeholder="First name" type="text"/>
+<label class="sr-only" for="user_name">Your first name</label>
+</div>
+<!-- Aesthetic Visual Element (Asymmetric/Bento style hint) -->
+<div class="mt-xl grid grid-cols-2 gap-4">
+<div class="aspect-square rounded-2xl overflow-hidden shadow-level-1 relative" data-alt="A candid, warm lifestyle photograph of a group of diverse young adults laughing and talking at a vibrant outdoor dinner party. The lighting is golden hour, soft and inviting, emphasizing the pink and warm tones of the NOAL brand. High-end photography style with shallow depth of field, capturing authentic social connection." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrn2Harh6mbiMPo28-9sxPyOekD0raflB3iz6Xt1m-EqOv29Okgdto8Wc_bt0YTGVVjMA5HlMole2qIVJEq5jT-o7vlJ9Nl34qLSflwziWaVI3fikkwR7jIKhpJOMdXeAYI8jxGUDje5b85m8ayBym7C8qllTLfT1314TSsN00hIj2lHeGnVz3ZqLWzvL3frvy0DC5Ea1nuvF1okywY3GAjYN9yqxjgYirNzRTGcgEUkHtYhtqWGcui8fk1Fhf3Lf61EPMtEO1Foc')">
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/40 to-transparent"></div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="h-full rounded-2xl bg-primary-fixed p-4 flex flex-col justify-end">
+<span class="material-symbols-outlined text-primary text-3xl mb-2">celebration</span>
+<p class="font-caption text-caption text-on-primary-fixed-variant leading-tight">
+                            Personalize your invites and stands out in the crowd.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Button -->
+<div class="mt-xl">
+<button class="w-full h-[56px] bg-primary text-on-primary font-subheading text-body rounded-full shadow-lg hover:opacity-90 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 group" onclick="handleContinue()">
+                Continue
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="mt-4 text-center font-caption text-caption text-on-surface-variant">
+                Already have an account? <a class="text-primary font-bold hover:underline" href="#">Log in</a>
+</p>
+</div>
+</main>
+<script>
+        function handleContinue() {
+            const input = document.getElementById('user_name');
+            if (input.value.trim() === '') {
+                input.classList.add('border-error');
+                input.classList.remove('border-outline-variant');
+                // Simple vibration/shake feedback
+                input.style.transform = 'translateX(-4px)';
+                setTimeout(() => input.style.transform = 'translateX(4px)', 50);
+                setTimeout(() => input.style.transform = 'translateX(-2px)', 100);
+                setTimeout(() => input.style.transform = 'translateX(2px)', 150);
+                setTimeout(() => input.style.transform = 'translateX(0)', 200);
+            } else {
+                // Navigate or process
+                console.log('Continuing with:', input.value);
+            }
+        }
+
+        // Real-time input validation styling
+        document.getElementById('user_name').addEventListener('input', function(e) {
+            if (this.value.trim() !== '') {
+                this.classList.remove('border-error');
+                this.classList.add('border-primary');
+            } else {
+                this.classList.remove('border-primary');
+                this.classList.add('border-outline-variant');
+            }
+        });
+    </script>
+</body></html>

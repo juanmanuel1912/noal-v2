@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NOAL Admin Dashboard</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#00714d",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#84fd64",
+                    "primary-fixed-dim": "#ffb0cd",
+                    "on-background": "#151c27",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#3e0022",
+                    "secondary": "#006c49",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#e7eefe",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary-container": "#f8ffef",
+                    "secondary-fixed": "#6ffbbe",
+                    "primary-fixed": "#ffd9e4",
+                    "primary-container": "#d23284",
+                    "on-tertiary-fixed-variant": "#0d5300",
+                    "background": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "surface-container-high": "#e2e8f8",
+                    "tertiary": "#136b00",
+                    "surface-variant": "#dce2f3",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-container-highest": "#dce2f3",
+                    "primary": "#b10e6b",
+                    "on-surface": "#151c27",
+                    "outline-variant": "#debec8",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#ffb0cd",
+                    "tertiary-container": "#1b8700",
+                    "surface-dim": "#d3daea",
+                    "on-secondary-fixed": "#002113",
+                    "surface-tint": "#b4136d",
+                    "outline": "#8b7079",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#68e04b",
+                    "on-tertiary-fixed": "#022100",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-container-low": "#f0f3ff",
+                    "inverse-surface": "#2a313d",
+                    "secondary-container": "#6cf8bb",
+                    "on-surface-variant": "#574048",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#8c0053",
+                    "on-primary-container": "#fffbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "12px", // Override for user request "12px radius"
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "md": "16px",
+                    "base": "4px",
+                    "sm": "12px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "caption": ["Inter"],
+                    "body": ["Inter"],
+                    "subheading": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #debec8;
+            border-radius: 10px;
+        }
+
+        /* Hover & Active states */
+        .admin-action-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .admin-action-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-background flex items-center justify-between px-container-margin h-14 w-full sticky top-0 z-50">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">admin_panel_settings</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary dark:text-primary-fixed">NOAL</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity">notifications</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female administrator in a clean office setting. She has a confident smile and is wearing professional attire. The lighting is soft and corporate, with a shallow depth of field focusing on her face against a bright, modern office background with pastel pink and blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaz-eWGkisyPZ07BekqzRNbhnmNYNRROaJL5K8iJ1u9siPgFPSfoR8dmPhnu5kx5k5opm7sd1YB-LsRNIPQ0-gmuIGwKFPAeMiKqInlHEQfZoU-7VPpT7Gwef2vXZiaeHQSeDoUGpn8thm9_HpXLr7aLFsNxppe5hj19AlcwiqNXbu8gFpOgeSfx2rZ_AEEmrY6vRqwRhuuhg5crmFeb2209ZkUnbGKcGOfT5G-_6tQd4aokomOAUq3-pFlbNYIjDb0nUnSm51fxY"/>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-margin py-lg pb-32">
+<!-- Welcome Header -->
+<section class="mb-xl">
+<h2 class="font-subheading text-subheading text-on-surface">System Overview</h2>
+<p class="font-caption text-caption text-on-surface-variant">Live metrics and user activity monitor</p>
+</section>
+<!-- Stats Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-xl">
+<!-- Total Users -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-surface-variant/50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-md">
+<span class="material-symbols-outlined text-primary/20 text-5xl group-hover:scale-110 transition-transform">group</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mb-xs">Total Users</p>
+<div class="flex items-baseline gap-xs">
+<h3 class="text-[32px] font-bold text-on-surface">12,842</h3>
+<span class="text-secondary font-bold text-xs flex items-center">
+<span class="material-symbols-outlined text-xs">trending_up</span> +8%
+                    </span>
+</div>
+<div class="mt-md h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%]"></div>
+</div>
+</div>
+<!-- Active Invites -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-surface-variant/50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-md">
+<span class="material-symbols-outlined text-secondary/20 text-5xl group-hover:scale-110 transition-transform">mail</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mb-xs">Active Invites</p>
+<div class="flex items-baseline gap-xs">
+<h3 class="text-[32px] font-bold text-on-surface">1,402</h3>
+<span class="text-secondary font-bold text-xs flex items-center">
+<span class="material-symbols-outlined text-xs">trending_up</span> +12%
+                    </span>
+</div>
+<div class="mt-md h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[45%]"></div>
+</div>
+</div>
+<!-- Matches Today -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-surface-variant/50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-md">
+<span class="material-symbols-outlined text-tertiary/20 text-5xl group-hover:scale-110 transition-transform">celebration</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mb-xs">Matches Today</p>
+<div class="flex items-baseline gap-xs">
+<h3 class="text-[32px] font-bold text-on-surface">284</h3>
+<span class="text-primary font-bold text-xs flex items-center">
+<span class="material-symbols-outlined text-xs">trending_up</span> +5%
+                    </span>
+</div>
+<div class="mt-md h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[60%]"></div>
+</div>
+</div>
+</div>
+<!-- User Management List -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.04)] border border-surface-variant/30 overflow-hidden">
+<div class="px-lg py-md border-b border-surface-variant/30 flex items-center justify-between">
+<div>
+<h2 class="font-subheading text-body font-bold text-on-surface">User Management</h2>
+<p class="text-xs text-on-surface-variant">Review account statuses and moderate access</p>
+</div>
+<div class="flex gap-xs">
+<button class="p-xs hover:bg-surface-container rounded-lg transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="p-xs hover:bg-surface-container rounded-lg transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-sm font-caption text-caption text-on-surface-variant">User</th>
+<th class="px-lg py-sm font-caption text-caption text-on-surface-variant">Status</th>
+<th class="px-lg py-sm font-caption text-caption text-on-surface-variant">Joined Date</th>
+<th class="px-lg py-sm font-caption text-caption text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/20">
+<!-- User Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full border border-primary/10 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young professional male in a high-quality lifestyle photography style. He is smiling warmly, wearing a stylish denim jacket over a white t-shirt. The background is a vibrant outdoor cafe during golden hour, with soft bokeh lighting and warm pinkish-orange hues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKcg_KiDHvhIiD1qq4wl7Fm2BIVOOk7uCRH7DRs-905t9s1U6TQoYHocXTs4mlKprAEdxaQb-TV-3pXtdeYsV-ZiEfVD0gQggO57M8aAoS4qBhGjQNFX74PmA8-xfJDlwLN3b1xKBxsahn5N9oFw-X3_ddXN6hyphos0Fu6tv7grBcxWIIeMf-autkVNhb8uB5JyFD4JJHxoeJuJH_GqKGfqsTklLGQPHH5lKpDhyKn2-J2gQog-go27ljerLkX393TY9EGfotdG4"/>
+</div>
+<div>
+<p class="font-body text-on-surface font-semibold">Alex Rivera</p>
+<p class="text-[12px] text-on-surface-variant">alex.rivera@example.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-xs py-[2px] rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold uppercase tracking-wider">Active</span>
+</td>
+<td class="px-lg py-md text-caption text-on-surface-variant">Oct 12, 2023</td>
+<td class="px-lg py-md text-right">
+<button class="admin-action-btn px-md py-xs rounded-lg bg-error-container text-on-error-container font-caption text-caption hover:opacity-90" onclick="toggleStatus(this)">Suspend</button>
+</td>
+</tr>
+<!-- User Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full border border-primary/10 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up photographic portrait of a modern creative woman with artistic glasses. She has a bright and friendly expression, standing in a studio with soft-box lighting. The overall color palette features clean whites and energetic pink accents, maintaining a professional yet social-first atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVWxXdc449MSttCuK0yd5dRM3OIyKUaFgJzjmVwl3q1Q5NnF2nqG2sGvIPm0X5XKbINR5TX8tm8viPNJhHLKayKFErG8by7IgsMUYDlnIlg-tpQfDAWhq8_c0OtgmBRwU71Y6ri_fz-tM3mXq1Zvpv9ShfP8Jn-JVYKwAD8JO5_2Mn4cgSSpN7AhT6DnLw_Hk2wWb9snawyYeapnaEDyCfmkGcoIgr9sPiNZkN9OrSbILr1kk9eBRZWEVRhj7oB2HX7n7M_2M5d5c"/>
+</div>
+<div>
+<p class="font-body text-on-surface font-semibold">Sarah Jenkins</p>
+<p class="text-[12px] text-on-surface-variant">s.jenkins@webmail.io</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-xs py-[2px] rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold uppercase tracking-wider">Active</span>
+</td>
+<td class="px-lg py-md text-caption text-on-surface-variant">Nov 03, 2023</td>
+<td class="px-lg py-md text-right">
+<button class="admin-action-btn px-md py-xs rounded-lg bg-error-container text-on-error-container font-caption text-caption hover:opacity-90" onclick="toggleStatus(this)">Suspend</button>
+</td>
+</tr>
+<!-- User Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors bg-surface-variant/10">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md opacity-60">
+<div class="w-10 h-10 rounded-full border border-on-surface-variant/20 overflow-hidden grayscale">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male user with a neutral expression, captured in a minimalist urban setting. He is wearing a simple black turtleneck. The lighting is high-contrast but soft, emphasizing facial features against a clean, architectural concrete background. Professional and high-end photographic quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuvOrVeAkHn6Wlf6NaRVQzpr5urro9Uy0mv0XLmrNFFXS2PKuGmKzGxQd9f-wgFPpuia5LQ4XbQ7nTDtVBaHn4o7NVIu8OF0F4Nh-iDg3yFy8aLH-ny2ijnOVVfIZbfgGxClg2sYHCxJwTeONpPiSlGHAXz0ZiyptS6pbEXVGxtQ74iA5tcxzfMoMEn9oSyksozixpqysxAUGzAWQpVxkP8DFK4Yb7AiU3yYqyrlulhEA2x9NbQxFsh8yqS705_UfOArzEKz89A3I"/>
+</div>
+<div>
+<p class="font-body text-on-surface font-semibold line-through">Marcus Thorne</p>
+<p class="text-[12px] text-on-surface-variant">m.thorne@global.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-xs py-[2px] rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-bold uppercase tracking-wider">Suspended</span>
+</td>
+<td class="px-lg py-md text-caption text-on-surface-variant">Jan 15, 2024</td>
+<td class="px-lg py-md text-right">
+<button class="admin-action-btn px-md py-xs rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-caption text-caption hover:opacity-90" onclick="toggleStatus(this)">Reactivate</button>
+</td>
+</tr>
+<!-- User Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full border border-primary/10 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A cinematic portrait of an energetic young adult woman outdoors at night, surrounded by festive hanging lights. She has an inviting and joyful smile, capturing the start of a celebratory event. Vibrant colors, deep pink and warm gold lighting, shallow focus, high-quality digital photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNSqONSwscqfN5BPHUKzkOJTEYLe4PwsIU3R4Z97CnCZpblIQxlQr0IaIQp0w4PumGHSJA4zmgpb3o5Tk1iy0NQaWcAAzTRGjbtWFcaxKbbhg5PMabHm6wKCqKeoZOUvkkJ5oZOullJwCsqP3hqr-EP9lj2K5r2ep6UIiCjTmx0S-ppHsqr0kLBg89uAUpwPx3q2xDtdRWC5wHpDW6RarkhNeIVtSHWfOMFflgn1sAfMfc-TvYBxbLBRIH6YFhlzeUoOwFg0bnGPU"/>
+</div>
+<div>
+<p class="font-body text-on-surface font-semibold">Lena Gomez</p>
+<p class="text-[12px] text-on-surface-variant">lena_g@social.app</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-xs py-[2px] rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold uppercase tracking-wider">Active</span>
+</td>
+<td class="px-lg py-md text-caption text-on-surface-variant">Feb 28, 2024</td>
+<td class="px-lg py-md text-right">
+<button class="admin-action-btn px-md py-xs rounded-lg bg-error-container text-on-error-container font-caption text-caption hover:opacity-90" onclick="toggleStatus(this)">Suspend</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination-like Footer -->
+<div class="px-lg py-md bg-surface-container-lowest border-t border-surface-variant/30 flex items-center justify-between">
+<span class="text-[12px] text-on-surface-variant font-medium">Showing 4 of 12,842 users</span>
+<div class="flex gap-xs">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center border border-surface-variant/50 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-body">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-primary text-white font-bold text-xs">1</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center border border-surface-variant/50 hover:bg-surface-container transition-colors text-xs">2</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center border border-surface-variant/50 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-body">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/80 dark:bg-on-background/80 backdrop-blur-md shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-caption text-[10px]">Discovery</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl p-1" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-caption text-[10px]">Invites</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl p-1" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-caption text-[10px]">Matches</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl p-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-caption text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Toggle user status
+        function toggleStatus(btn) {
+            const row = btn.closest('tr');
+            const statusBadge = row.querySelector('td:nth-child(2) span');
+            const userDetails = row.querySelector('td:first-child .flex');
+            const nameEl = row.querySelector('td:first-child p.font-body');
+            const avatarContainer = row.querySelector('td:first-child .w-10');
+
+            if (btn.innerText === 'Suspend') {
+                // Change to Suspended
+                btn.innerText = 'Reactivate';
+                btn.classList.remove('bg-error-container', 'text-on-error-container');
+                btn.classList.add('bg-primary-fixed', 'text-on-primary-fixed-variant');
+                
+                statusBadge.innerText = 'Suspended';
+                statusBadge.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+                statusBadge.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+                
+                userDetails.classList.add('opacity-60');
+                nameEl.classList.add('line-through');
+                avatarContainer.classList.add('grayscale');
+                row.classList.add('bg-surface-variant/10');
+            } else {
+                // Change back to Active
+                btn.innerText = 'Suspend';
+                btn.classList.remove('bg-primary-fixed', 'text-on-primary-fixed-variant');
+                btn.classList.add('bg-error-container', 'text-on-error-container');
+
+                statusBadge.innerText = 'Active';
+                statusBadge.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+                statusBadge.classList.add('bg-secondary-container', 'text-on-secondary-container');
+
+                userDetails.classList.remove('opacity-60');
+                nameEl.classList.remove('line-through');
+                avatarContainer.classList.remove('grayscale');
+                row.classList.remove('bg-surface-variant/10');
+            }
+        }
+    </script>
+</body></html>

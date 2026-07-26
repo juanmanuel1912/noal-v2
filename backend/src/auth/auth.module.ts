@@ -1,26 +1,22 @@
 import { Module } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { JwtModule } from "@nestjs/jwt";
-import { MongooseModule } from "@nestjs/mongoose";
-import { UserModule } from "../user/user.module";
 import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
-import { Otp, OtpSchema } from "./otp.schema";
 
 @Module({
   imports: [
-    UserModule,
+    // No default signOptions expiry — access (7d) and refresh (30d) tokens set
+    // their own expiresIn per sign call (BR-AUTH-06).
     JwtModule.registerAsync({
-      global: true,
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        secret: config.getOrThrow<string>("JWT_SECRET"),
-        signOptions: { expiresIn: "7d" },
+        secret: config.get<string>("JWT_SECRET"),
       }),
     }),
-    MongooseModule.forFeature([{ name: Otp.name, schema: OtpSchema }]),
   ],
   controllers: [AuthController],
   providers: [AuthService],
+  exports: [AuthService],
 })
 export class AuthModule {}

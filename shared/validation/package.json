@@ -1,0 +1,16 @@
+{
+  "name": "shared-validation",
+  "version": "1.0.0",
+  "description": "Shared Zod validation schemas for NOAL (backend + mobile)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

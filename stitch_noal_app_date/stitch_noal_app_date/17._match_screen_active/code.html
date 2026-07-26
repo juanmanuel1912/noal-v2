@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Double Match | NOAL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#00714d",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#84fd64",
+                    "primary-fixed-dim": "#ffb0cd",
+                    "on-background": "#151c27",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#3e0022",
+                    "secondary": "#006c49",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#e7eefe",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary-container": "#f8ffef",
+                    "secondary-fixed": "#6ffbbe",
+                    "primary-fixed": "#ffd9e4",
+                    "primary-container": "#d23284",
+                    "on-tertiary-fixed-variant": "#0d5300",
+                    "background": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "surface-container-high": "#e2e8f8",
+                    "tertiary": "#136b00",
+                    "surface-variant": "#dce2f3",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-container-highest": "#dce2f3",
+                    "primary": "#b10e6b",
+                    "on-surface": "#151c27",
+                    "outline-variant": "#debec8",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#ffb0cd",
+                    "tertiary-container": "#1b8700",
+                    "surface-dim": "#d3daea",
+                    "on-secondary-fixed": "#002113",
+                    "surface-tint": "#b4136d",
+                    "outline": "#8b7079",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#68e04b",
+                    "on-tertiary-fixed": "#022100",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-container-low": "#f0f3ff",
+                    "inverse-surface": "#2a313d",
+                    "secondary-container": "#6cf8bb",
+                    "on-surface-variant": "#574048",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#8c0053",
+                    "on-primary-container": "#fffbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "md": "16px",
+                    "base": "4px",
+                    "sm": "12px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "caption": ["Inter"],
+                    "body": ["Inter"],
+                    "subheading": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- Header Section (Navigation Shell Suppressed for Focus Screen) -->
+<header class="bg-surface dark:bg-on-background flex items-center justify-between px-container-margin h-14 w-full sticky top-0 z-50">
+<button class="text-on-surface-variant dark:text-outline-variant hover:opacity-80 Active: scale-95 transition-transform duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</button>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary dark:text-primary-fixed">NOAL</span>
+<div class="w-6"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="relative h-[calc(100vh-56px)] flex flex-col items-center justify-center overflow-hidden">
+<!-- Vibrant Pink Gradient Background -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container via-primary to-primary-fixed-dim z-0">
+<!-- Animated atmospheric layer -->
+
+</div>
+<!-- Content Canvas -->
+<div class="relative z-10 flex flex-col items-center w-full px-container-margin text-center">
+<!-- Confetti/Celebratory Effect Placeholder (Animated SVG) -->
+<div class="absolute -top-32 left-0 right-0 h-64 pointer-events-none">
+
+</div>
+<!-- Title Section -->
+<div class="mb-xl space-y-xs">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary font-black tracking-tight drop-shadow-md">It's a Double Match!</h1>
+<p class="text-on-primary/80 font-caption text-caption tracking-wide">Both of you were looking for the same vibe today.</p>
+</div>
+<!-- Overlapping Circular Avatars -->
+<div class="relative flex items-center justify-center h-48 mb-lg">
+<!-- Avatar 1 -->
+<div class="relative w-36 h-36 rounded-full border-4 border-on-primary shadow-xl overflow-hidden -mr-12 z-20 animate-pulse-soft">
+<img class="w-full h-full object-cover" data-alt="A portrait of a charismatic person with a warm, inviting smile, styled in a high-fashion modern dating app profile format. The lighting is soft, golden-hour sunlight creating a vibrant and energetic feel. The background is a soft-focus urban park setting, maintaining a light and professional corporate dating aesthetic with a hint of romantic warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4XLtyHT0E8MR8NDgxJ6pdbZWbhw6MpHiwNAjOpUwl7WOIgLfXJX_OYA7xqYKDuOR9BcJLdzgb2Lf1Wz_jH1Q3PGtXFHwuF1u706A68zVomRxnG012DVi79Qpsd23o3Kw-d9-GUqShNtnJA7ud1prRyNdK-06BC6Pr8vvvDzO1Fthr8BMsVp3rQSVEDrIHwJbjeinpsEJUMEXow2sdaa0uCGCkmy_LwxmbDT1JxJUE6kkjN1F--pQvZKuBA5Pf_JDg1lHfJr0bYW0"/>
+</div>
+<!-- Avatar 2 -->
+<div class="relative w-36 h-36 rounded-full border-4 border-on-primary shadow-xl overflow-hidden z-10 translate-y-4">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a stylish, confident individual with bright, joyful eyes. The aesthetic is contemporary and clean, featuring soft studio lighting that highlights natural features. The overall vibe is welcoming and celebratory, using a palette that feels fresh and high-energy to align with a premium social experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjcOvasALnUvoOmCmuaRb-2U21ZF_ci20qagRN-DG6ezFHK6pTnUfBfQHHFxEqddHa4Wi5Zyt-oTTd-j3fZXk6YMdwbTyvZBcvZ_Q_FFKLSXWiUYC1_fcz2TO_5TrVTbCEuKC6FHtdRYcTOyF4OVSUZhXEroaNMfb3wSAlfTsN-7F1DSXYNm5NrTYMjUppEEkPFF_0CPP3rSfEjLXdSN5gf6Kw4FUMKdvef8ZNNzU3Goep5u1i6ZHMMSsf86YmqMeyMV2-afbxM5k"/>
+</div>
+<!-- Heart Badge -->
+<div class="absolute bottom-4 right-1/2 translate-x-12 z-30 bg-on-primary p-2 rounded-full shadow-lg border-2 border-primary-container">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<!-- Countdown Timer -->
+<div class="glass-panel px-lg py-sm rounded-xl mb-xl flex flex-col items-center">
+<span class="text-on-primary/70 font-caption text-[10px] uppercase tracking-[0.2em] mb-1">Expires in</span>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary font-black tabular-nums" id="countdown">23:59:59</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full max-w-sm flex flex-col gap-sm">
+<!-- Primary Action: Chat -->
+<button class="w-full h-[56px] bg-on-primary text-primary font-subheading text-subheading rounded-xl shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+                    Chat Now
+                </button>
+<!-- Primary Action: Plan Date -->
+<button class="w-full h-[56px] bg-primary-fixed text-on-primary-fixed font-subheading text-subheading rounded-xl shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all border border-on-primary-fixed/10 flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined">event</span>
+                    Plan Date
+                </button>
+<!-- Secondary Action: Cancel -->
+<button class="mt-md py-xs text-on-primary/70 font-caption text-caption hover:text-on-primary transition-colors underline-offset-4 hover:underline">
+                    Maybe Later
+                </button>
+</div>
+</div>
+</main>
+<script>
+        // Simple Countdown Logic
+        function updateCountdown() {
+            const now = new Date();
+            const hours = 23 - now.getHours();
+            const minutes = 59 - now.getMinutes();
+            const seconds = 59 - now.getSeconds();
+            
+            const display = 
+                String(hours).padStart(2, '0') + ":" + 
+                String(minutes).padStart(2, '0') + ":" + 
+                String(seconds).padStart(2, '0');
+            
+            document.getElementById('countdown').innerText = display;
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 1000);
+            });
+        });
+    </script>
+<style>
+        /* Extra polish for the ripple effect on clicks */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 600ms linear;
+            pointer-events: none;
+        }
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</body></html>

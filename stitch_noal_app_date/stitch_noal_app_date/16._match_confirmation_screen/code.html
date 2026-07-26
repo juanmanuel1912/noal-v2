@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-subtle {
+            animation: bounce-subtle 3s ease-in-out infinite;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "tertiary": "#136b00",
+                        "on-background": "#151c27",
+                        "primary-fixed": "#ffd9e4",
+                        "surface": "#f9f9ff",
+                        "on-tertiary-fixed": "#022100",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "inverse-primary": "#ffb0cd",
+                        "inverse-surface": "#2a313d",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#574048",
+                        "primary": "#b10e6b",
+                        "surface-variant": "#dce2f3",
+                        "tertiary-fixed": "#84fd64",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary-fixed-dim": "#ffb0cd",
+                        "outline-variant": "#debec8",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#3e0022",
+                        "on-tertiary-fixed-variant": "#0d5300",
+                        "surface-dim": "#d3daea",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dce2f3",
+                        "secondary": "#006c49",
+                        "on-surface": "#151c27",
+                        "surface-container-high": "#e2e8f8",
+                        "surface-container": "#e7eefe",
+                        "on-secondary-container": "#00714d",
+                        "on-tertiary-container": "#f8ffef",
+                        "tertiary-container": "#1b8700",
+                        "tertiary-fixed-dim": "#68e04b",
+                        "primary-container": "#d23284",
+                        "on-primary-container": "#fffbff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#002113",
+                        "surface-tint": "#b4136d",
+                        "on-primary-fixed-variant": "#8c0053",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "outline": "#8b7079",
+                        "background": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary": "#ffffff",
+                        "match-green": "#10B981"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "md": "16px",
+                        "container-margin": "20px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body": ["Inter"],
+                        "subheading": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-match-green font-body text-on-surface overflow-hidden">
+<!-- Success Overlay Container -->
+<main class="relative h-screen w-full flex flex-col items-center justify-center p-container-margin overflow-hidden">
+<!-- Animated Background Elements -->
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-secondary rounded-full blur-[120px] animate-pulse"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-primary rounded-full blur-[120px] animate-pulse" style="animation-delay: 1s;"></div>
+</div>
+<!-- Success Content Canvas -->
+<div class="relative z-10 w-full max-w-md text-center">
+<!-- Confetti / Success Icon -->
+<div class="mb-lg flex justify-center">
+<div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center animate-bounce-subtle">
+<span class="material-symbols-outlined text-white text-[40px]" style="font-variation-settings: 'FILL' 1;">celebration</span>
+</div>
+</div>
+<!-- Headline -->
+<h1 class="font-headline-lg-mobile text-white mb-xs tracking-tight">It's a Match!</h1>
+<p class="font-body text-white/90 mb-xl">You and Sarah both want to attend the Summer Gala.</p>
+<!-- Overlapping Avatars -->
+<div class="relative h-48 w-full flex justify-center items-center mb-xl">
+<!-- User Avatar (Right) -->
+<div class="relative w-32 h-32 rounded-full border-4 border-white shadow-lg overflow-hidden translate-x-6 z-0 rotate-[-4deg]">
+<img class="w-full h-full object-cover" data-alt="A professional and friendly portrait of a young woman with a warm smile, wearing a stylish cocktail dress for a gala. The lighting is golden hour, soft and cinematic, set against an upscale urban balcony background. The image has a clean, high-end photography aesthetic with vibrant colors and rich textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrQZLo0vbs9_10a4DNSAwkaW5FmPS1sI-pYCLNiCMOIYouvE0Rwdsm5WTypdru16UK8Q2MkW75JzVhtWl7m0zs6TjbvWQUWtgSiebmUIJJrd-dlu9fosXWWI2u12WSTCt0C8XH0UOVhMegxbDAE4JWDjyMtSwhgoaivmq9-wKBc3vKLmNUEYeSj9NafQgIoVPxm1_UT5E2BsM7wkDofbir49GfROeUAOhxoAXSk2yjZQoUGjouhTD3F14P7YAZoWS2L3zRxXdZzn4"/>
+</div>
+<!-- Current User Avatar (Left) -->
+<div class="relative w-32 h-32 rounded-full border-4 border-white shadow-xl overflow-hidden -translate-x-6 z-10 rotate-[4deg]">
+<img class="w-full h-full object-cover" data-alt="A polished close-up portrait of a confident young man in a modern charcoal suit, looking directly at the camera with a friendly expression. The background is a soft-focus interior of a luxurious lounge with warm ambient lighting. The visual style is premium and social, utilizing a vibrant color palette and crisp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAtVbYwMIjs6gxnCOmbou3vsewo-0w3tBy-cV_Hq_ZYnCKDDI3i-3flbsVp5EIhMz1T0KVP-S41EJqGdi0K8mOHEGx9iZsZF7K00J_ENIFpgeeyPZklicNxSshtpAfO2am7XuJqoPj9DjHmeMtcSGUITiSkZ5brEPLU3U9OsTReN7wupe1nyuwIE32NPnC_zvB1R4xUH9qwwJCSHc0aJQlnt-5xGcQjpoZC7nABykVl9qaT4kydJME10UtNPftg8Rj9cv9k9oEgFk"/>
+</div>
+<!-- Heart Badge -->
+<div class="absolute bottom-4 z-20 flex items-center justify-center w-12 h-12 bg-white rounded-full shadow-lg">
+<span class="material-symbols-outlined text-match-green text-3xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="space-y-md w-full">
+<button class="w-full h-14 bg-white text-match-green font-bold text-body rounded-xl shadow-lg flex items-center justify-center gap-sm active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">send</span>
+                    Send Message
+                </button>
+<button class="w-full h-14 glass-card text-white font-semibold text-body rounded-xl flex items-center justify-center gap-sm border border-white/20 active:scale-95 transition-transform duration-150">
+                    Keep Browsing
+                </button>
+</div>
+</div>
+<!-- Footer Branding (Minimal) -->
+<div class="absolute bottom-8 text-white/60 font-caption tracking-widest uppercase text-xs">
+            Powered by NOAL
+        </div>
+</main>
+<!-- Success Animation Script -->
+<script>
+        // Micro-interaction for the "Send Message" button
+        document.querySelector('button:first-of-type').addEventListener('click', function() {
+            this.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Opening Chat...';
+            setTimeout(() => {
+                this.innerHTML = '<span class="material-symbols-outlined text-match-green">check_circle</span> Sent!';
+            }, 800);
+        });
+
+        // Simple confetti-like sparkle effect
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '<span class="material-symbols-outlined text-white/40 text-xs">sparkle</span>';
+            sparkle.style.position = 'absolute';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.animation = `fade-out 2s forwards`;
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+
+        setInterval(createSparkle, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fade-out {
+                0% { opacity: 0; transform: scale(0); }
+                50% { opacity: 1; transform: scale(1.2); }
+                100% { opacity: 0; transform: scale(0.5); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body></html>

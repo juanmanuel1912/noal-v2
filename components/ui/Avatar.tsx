@@ -1,3 +1,5 @@
+import { Image } from 'expo-image'
+import { useEffect, useState } from 'react'
 import { Text, View } from 'react-native'
 
 const COLORS = [
@@ -28,13 +30,22 @@ function getInitials(name: string) {
 
 interface AvatarProps {
     name: string
+    photoUrl?: string | null
     size?: number
     fontSize?: number
 }
 
-export function Avatar({ name, size = 56, fontSize = 20 }: AvatarProps) {
+export function Avatar({ name, photoUrl, size = 56, fontSize = 20 }: AvatarProps) {
     const color = getColorFromName(name)
     const initials = getInitials(name)
+    const [imageFailed, setImageFailed] = useState(false)
+
+    // Reset the failure flag whenever we're handed a different URL to try.
+    useEffect(() => {
+        setImageFailed(false)
+    }, [photoUrl])
+
+    const showImage = !!photoUrl && !imageFailed
 
     return (
         <View style={{
@@ -43,15 +54,26 @@ export function Avatar({ name, size = 56, fontSize = 20 }: AvatarProps) {
             backgroundColor: color.bg,
             borderWidth: 2, borderColor: color.border,
             alignItems: 'center', justifyContent: 'center',
+            overflow: 'hidden',
         }}>
-            <Text style={{
-                color: color.text,
-                fontSize: fontSize,
-                fontWeight: '700',
-                letterSpacing: 1,
-            }}>
-                {initials}
-            </Text>
+            {showImage ? (
+                <Image
+                    source={{ uri: photoUrl }}
+                    style={{ width: '100%', height: '100%' }}
+                    contentFit="cover"
+                    transition={150}
+                    onError={() => setImageFailed(true)}
+                />
+            ) : (
+                <Text style={{
+                    color: color.text,
+                    fontSize: fontSize,
+                    fontWeight: '700',
+                    letterSpacing: 1,
+                }}>
+                    {initials}
+                </Text>
+            )}
         </View>
     )
 }

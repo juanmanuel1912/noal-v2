@@ -1,73 +1,60 @@
-import type { Gender, PersonalityTrait, RelationshipGoal } from "@/types";
 import { create } from "zustand";
+
+// Unit 2 (Profile): onboarding data collected across the wizard screens,
+// submitted as one PATCH /profile/onboard payload on the final screen.
+export type Gender = "male" | "female" | "non_binary" | "other";
 
 interface OnboardingState {
   name: string;
-  age: string;
+  birthDate: string | null; // ISO date string (YYYY-MM-DD)
   gender: Gender | "";
-  relationshipGoal: RelationshipGoal | "";
-  personalityTraits: PersonalityTrait[];
-  interests: string[];
+  hobbies: string[];
   bio: string;
-  location: string;
+  city: string;
+  latitude: number | null;
+  longitude: number | null;
 
   setName: (name: string) => void;
-  setAge: (age: string) => void;
+  setBirthDate: (birthDate: string | null) => void;
   setGender: (gender: Gender) => void;
-  setRelationshipGoal: (goal: RelationshipGoal) => void;
-  toggleTrait: (trait: PersonalityTrait) => void;
-  toggleInterest: (interest: string) => void;
+  setHobbies: (hobbies: string[]) => void;
+  toggleHobby: (hobby: string) => void;
   setBio: (bio: string) => void;
-  setLocation: (location: string) => void;
+  setCity: (city: string) => void;
+  setCoordinates: (latitude: number, longitude: number) => void;
   reset: () => void;
 }
 
-export const useOnboardingStore = create<OnboardingState>((set, get) => ({
+const initialState = {
   name: "",
-  age: "",
-  gender: "",
-  relationshipGoal: "",
-  personalityTraits: [],
-  interests: [],
+  birthDate: null as string | null,
+  gender: "" as const,
+  hobbies: [] as string[],
   bio: "",
-  location: "",
+  city: "",
+  latitude: null as number | null,
+  longitude: null as number | null,
+};
+
+export const useOnboardingStore = create<OnboardingState>((set, get) => ({
+  ...initialState,
 
   setName: (name) => set({ name }),
-  setAge: (age) => set({ age }),
+  setBirthDate: (birthDate) => set({ birthDate }),
   setGender: (gender) => set({ gender }),
-  setRelationshipGoal: (goal) => set({ relationshipGoal: goal }),
+  setHobbies: (hobbies) => set({ hobbies }),
   setBio: (bio) => set({ bio }),
-  setLocation: (location) => set({ location }),
+  setCity: (city) => set({ city }),
+  setCoordinates: (latitude, longitude) => set({ latitude, longitude }),
 
-  toggleTrait: (trait) => {
-    const current = get().personalityTraits;
-    const exists = current.includes(trait);
-    if (exists) {
-      set({ personalityTraits: current.filter((t) => t !== trait) });
-    } else if (current.length < 3) {
-      set({ personalityTraits: [...current, trait] });
-    }
-  },
-
-  toggleInterest: (interest) => {
-    const current = get().interests;
-    const exists = current.includes(interest);
-    if (exists) {
-      set({ interests: current.filter((i) => i !== interest) });
+  toggleHobby: (hobby) => {
+    const current = get().hobbies;
+    if (current.includes(hobby)) {
+      set({ hobbies: current.filter((h) => h !== hobby) });
     } else if (current.length < 8) {
-      set({ interests: [...current, interest] });
+      set({ hobbies: [...current, hobby] });
     }
   },
 
-  reset: () =>
-    set({
-      name: "",
-      age: "",
-      gender: "",
-      relationshipGoal: "",
-      personalityTraits: [],
-      interests: [],
-      bio: "",
-      location: "",
-    }),
+  reset: () => set({ ...initialState }),
 }));

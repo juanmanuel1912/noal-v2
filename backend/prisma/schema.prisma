@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum InvitationType {
+  LUNCH
+  DINNER
+}
+
+enum InvitationState {
+  DRAFT
+  AVAILABLE
+  CLOSED
+  CONFIRMED
+  FINISHED
+  CANCELLED
+}
+
+enum RequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+enum ReviewRating {
+  BAD
+  NORMAL
+  EXCELLENT
+}
+
+model User {
+  id          String    @id @default(uuid())
+  email       String    @unique
+  password    String
+  phone       String?   @unique
+  documentId  String?   @unique
+  name        String?
+  birthDate   DateTime?
+  gender      String?
+  city        String?
+  latitude    Float?
+  longitude   Float?
+  photos      String[]
+  profession  String?
+  hobbies     String[]
+  bio         String?
+  role        Role      @default(USER)
+  // Unit 5 (BR-ADMIN-04/05): suspended users cannot log in and their
+  // invitations are hidden from the discovery feed.
+  suspended   Boolean   @default(false)
+  isOnboarded Boolean   @default(false)
+  // Direct/Targeted Invitations (BR-DIRECT-01): opt-in flag — a user must
+  // explicitly turn this on to be targetable via GET /users/open-to-invite.
+  openToInvite Boolean  @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  invitationsCreated  Invitation[] @relation("InvitationCreator")
+  invitationsTargeted Invitation[] @relation("InvitationTarget")
+  requests            Request[]
+  matchesAsUser1      Match[]      @relation("MatchUser1")
+  matchesAsUser2      Match[]      @relation("MatchUser2")
+  reviewsGiven        Review[]     @relation("ReviewReviewer")
+  reviewsReceived     Review[]     @relation("ReviewReviewee")
+}
+
+model Restaurant {
+  id        String   @id @default(uuid())
+  name      String
+  address   String
+  latitude  Float
+  longitude Float
+  placeId   String?  @unique
+  createdAt DateTime @default(now())
+
+  invitations Invitation[]
+}
+
+model Invitation {
+  id           String          @id @default(uuid())
+  creatorId    String
+  creator      User            @relation("InvitationCreator", fields: [creatorId], references: [id])
+  date         DateTime
+  type         InvitationType
+  restaurantId String
+  restaurant   Restaurant      @relation(fields: [restaurantId], references: [id])
+  message      String?
+  state        InvitationState @default(DRAFT)
+  // Unit 4 (BR-MATCH-01): id of the request currently selected by the owner.
+  // Set by POST /invitations/:id/select, cleared when the selected user rejects.
+  selectedRequestId String?
+  // Direct/Targeted Invitations (BR-DIRECT-03..07): non-null means this
+  // invitation was created targeting one specific person — it's born CLOSED
+  // with its single Request auto-selected, and never appears in the open
+  // discovery feed.
+  targetUserId String?
+  targetUser   User?           @relation("InvitationTarget", fields: [targetUserId], references: [id])
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  requests Request[]
+  match    Match?
+}
+
+model Request {
+  id           String        @id @default(uuid())
+  invitationId String
+  invitation   Invitation    @relation(fields: [invitationId], references: [id])
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+  status       RequestStatus @default(PENDING)
+  createdAt    DateTime      @default(now())
+
+  match Match?
+
+  @@unique([invitationId, userId])
+}
+
+model Match {
+  id           String     @id @default(uuid())
+  invitationId String     @unique
+  invitation   Invitation @relation(fields: [invitationId], references: [id])
+  requestId    String     @unique
+  request      Request    @relation(fields: [requestId], references: [id])
+  user1Id      String
+  user1        User       @relation("MatchUser1", fields: [user1Id], references: [id])
+  user2Id     String
+  user2        User       @relation("MatchUser2", fields: [user2Id], references: [id])
+  createdAt    DateTime   @default(now())
+
+  reviews Review[]
+}
+
+// Post-Date Reviews (BR-REVIEW-01..12): one review per participant per match,
+// anonymous/aggregated only — never shown individually (BR-REVIEW-08).
+model Review {
+  id         String       @id @default(uuid())
+  matchId    String
+  match      Match        @relation(fields: [matchId], references: [id])
+  reviewerId String
+  reviewer   User         @relation("ReviewReviewer", fields: [reviewerId], references: [id])
+  revieweeId String
+  reviewee   User         @relation("ReviewReviewee", fields: [revieweeId], references: [id])
+  rating     ReviewRating
+  createdAt  DateTime     @default(now())
+
+  // BR-REVIEW-02: each participant may submit at most one review per match,
+  // enforced at the DB level.
+  @@unique([matchId, reviewerId])
+}

@@ -7,8 +7,25 @@
     "start:dev": "nodemon",
     "start": "node dist/main.js",
     "build": "tsc",
-    "seed": "ts-node -r tsconfig-paths/register src/seed.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest --runInBand",
+    "db:seed": "ts-node prisma/seed.ts",
+    "promote-admin": "ts-node scripts/promote-admin.ts"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
+  },
+  "jest": {
+    "moduleFileExtensions": ["js", "json", "ts"],
+    "rootDir": "src",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.ts$": [
+        "ts-jest",
+        { "diagnostics": { "ignoreCodes": [5107] } }
+      ]
+    },
+    "testEnvironment": "node",
+    "testTimeout": 30000
   },
   "keywords": [],
   "author": "",
@@ -18,25 +35,32 @@
     "@nestjs/config": "^4.0.3",
     "@nestjs/core": "^11.1.17",
     "@nestjs/jwt": "^11.0.2",
-    "@nestjs/mongoose": "^11.0.4",
     "@nestjs/platform-express": "^11.1.17",
     "@nestjs/platform-socket.io": "^11.1.18",
     "@nestjs/websockets": "^11.1.18",
+    "@prisma/client": "^6.19.3",
     "bcrypt": "^6.0.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.3.3",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
+    "shared-validation": "file:../shared/validation",
     "socket.io": "^4.8.3",
-    "tsconfig-paths": "^4.2.0"
+    "tsconfig-paths": "^4.2.0",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@nestjs/cli": "^11.0.17",
+    "@nestjs/testing": "^11.1.28",
     "@types/bcrypt": "^6.0.0",
+    "@types/jest": "^30.0.0",
     "@types/node": "^25.5.0",
+    "fast-check": "^4.9.0",
+    "jest": "^30.4.2",
     "nodemon": "^3.1.14",
+    "prisma": "^6.19.3",
+    "ts-jest": "^29.4.11",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.2"
   }

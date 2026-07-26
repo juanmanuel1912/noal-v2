@@ -1,81 +1,61 @@
 import { Button } from '@/components/ui/Button'
 import { ProgressBar } from '@/components/ui/ProgressBar'
-import { useOnboardingStore } from '@/store/onboarding.store'
-import type { Gender } from '@/types'
+import { useOnboardingStore, type Gender } from '@/store/onboarding.store'
 import { router } from 'expo-router'
 import { Pressable, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
-const OPTIONS: { value: Gender; label: string; sub: string }[] = [
-    { value: 'male', label: 'Man', sub: 'He / Him' },
-    { value: 'female', label: 'Woman', sub: 'She / Her' },
-    { value: 'non_binary', label: 'Non-binary', sub: 'They / Them' },
-    { value: 'other', label: 'Prefer not to say', sub: 'Stay private' },
+// BR-PROF-03: fixed gender enum shared with the backend schema.
+const OPTIONS: { value: Gender; label: string; emoji: string }[] = [
+    { value: 'female', label: 'Woman', emoji: '👩' },
+    { value: 'male', label: 'Man', emoji: '👨' },
+    { value: 'non_binary', label: 'Non-binary', emoji: '🧑' },
+    { value: 'other', label: 'Other', emoji: '🌈' },
 ]
 
 export default function GenderScreen() {
     const { gender, setGender } = useOnboardingStore()
 
     return (
-        <SafeAreaView className="flex-1 bg-zinc-950">
+        <SafeAreaView className="flex-1 bg-gray-50">
             <ProgressBar step={3} total={7} />
-            <View className="flex-1 px-6 justify-between py-6">
+            <View className="flex-1 px-5 justify-between py-8">
                 <View className="gap-6">
-                    <View className="gap-1">
-                        <Text style={{ color: '#fff', fontSize: 30, fontWeight: '800', lineHeight: 36 }}>
-                            How do you{'\n'}identify?
+                    <View className="gap-2">
+                        <Text className="text-gray-900 font-bold" style={{ fontSize: 28 }}>
+                            How do you identify?
                         </Text>
-                        <Text style={{ color: '#52525b', fontSize: 14, marginTop: 6 }}>
-                            Helps us find the right people for you
+                        <Text className="text-gray-500 text-base">
+                            Pick the option that fits you best.
                         </Text>
                     </View>
-
-                    <View style={{ gap: 10 }}>
-                        {OPTIONS.map((opt) => {
-                            const selected = gender === opt.value
+                    <View className="gap-3">
+                        {OPTIONS.map((option) => {
+                            const selected = gender === option.value
                             return (
                                 <Pressable
-                                    key={opt.value}
-                                    onPress={() => setGender(opt.value)}
-                                    style={{
-                                        flexDirection: 'row', alignItems: 'center',
-                                        padding: 16, borderRadius: 16,
-                                        backgroundColor: selected ? 'rgba(236,72,153,0.08)' : '#111111',
-                                        borderWidth: selected ? 1.5 : 1,
-                                        borderColor: selected ? '#ec4899' : '#27272a',
-                                    }}
+                                    key={option.value}
+                                    onPress={() => setGender(option.value)}
+                                    testID={`onboarding-gender-${option.value}`}
+                                    className={`flex-row items-center gap-3 rounded-xl border px-4 py-4 ${
+                                        selected
+                                            ? 'bg-pink-50 border-pink-500'
+                                            : 'bg-white border-gray-200'
+                                    }`}
                                 >
-                                    <View style={{ flex: 1 }}>
-                                        <Text style={{
-                                            fontSize: 16, fontWeight: '600',
-                                            color: selected ? '#f9a8d4' : '#fff',
-                                        }}>
-                                            {opt.label}
-                                        </Text>
-                                        <Text style={{ fontSize: 13, color: '#52525b', marginTop: 2 }}>
-                                            {opt.sub}
-                                        </Text>
-                                    </View>
-                                    <View style={{
-                                        width: 22, height: 22, borderRadius: 11,
-                                        borderWidth: 2,
-                                        borderColor: selected ? '#ec4899' : '#3f3f46',
-                                        backgroundColor: selected ? '#ec4899' : 'transparent',
-                                        alignItems: 'center', justifyContent: 'center',
-                                    }}>
-                                        {selected && (
-                                            <Text style={{ color: '#fff', fontSize: 12, fontWeight: '700' }}>✓</Text>
-                                        )}
-                                    </View>
+                                    <Text style={{ fontSize: 22 }}>{option.emoji}</Text>
+                                    <Text className={`text-base font-semibold ${selected ? 'text-pink-600' : 'text-gray-900'}`}>
+                                        {option.label}
+                                    </Text>
                                 </Pressable>
                             )
                         })}
                     </View>
                 </View>
-
                 <Button
                     label="Continue"
-                    onPress={() => router.push('/onboarding/goal')}
+                    testID="onboarding-gender-continue"
+                    onPress={() => router.push('/onboarding/interests')}
                     disabled={!gender}
                 />
             </View>

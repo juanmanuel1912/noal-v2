@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NOAL Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#0d5300",
+                        "on-secondary-container": "#00714d",
+                        "inverse-on-surface": "#ebf1ff",
+                        "inverse-primary": "#ffb0cd",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary": "#006c49",
+                        "on-primary-container": "#fffbff",
+                        "primary-container": "#d23284",
+                        "on-primary-fixed": "#3e0022",
+                        "tertiary-fixed-dim": "#68e04b",
+                        "surface-container-high": "#e2e8f8",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "surface-container-low": "#f0f3ff",
+                        "primary-fixed-dim": "#ffb0cd",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#f8ffef",
+                        "on-surface-variant": "#574048",
+                        "surface-container-highest": "#dce2f3",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#ffd9e4",
+                        "surface-tint": "#b4136d",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d3daea",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "on-surface": "#151c27",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#8c0053",
+                        "outline": "#8b7079",
+                        "inverse-surface": "#2a313d",
+                        "tertiary": "#136b00",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#002113",
+                        "background": "#f9f9ff",
+                        "tertiary-container": "#1b8700",
+                        "primary": "#b10e6b",
+                        "outline-variant": "#debec8",
+                        "tertiary-fixed": "#84fd64",
+                        "on-error-container": "#93000a",
+                        "on-background": "#151c27",
+                        "surface-variant": "#dce2f3",
+                        "on-tertiary-fixed": "#022100",
+                        "on-secondary-fixed-variant": "#005236"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "12px",
+                        "xl": "16px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "container-margin": "20px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "caption": ["Inter"],
+                        "subheading": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; color: #151c27; }
+        .sidebar-item-active { background-color: #b10e6b; color: white; }
+        .tab-active { border-bottom: 2px solid #b10e6b; color: #b10e6b; font-weight: 700; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #debec8; border-radius: 10px; }
+    </style>
+</head>
+<body class="overflow-hidden flex h-screen">
+<!-- Left Sidebar -->
+<aside class="w-64 flex-shrink-0 flex flex-col bg-surface border-r border-outline-variant/30">
+<div class="px-lg py-xl">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tighter">NOAL</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mt-1">Admin Control Suite</p>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="sidebar-item-active flex items-center px-4 py-3 rounded-lg transition-all duration-200 shadow-sm" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+<span class="font-medium">Users</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3">mail</span>
+<span class="font-medium">Invitations</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3">analytics</span>
+<span class="font-medium">Reports</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant/30">
+<div class="flex items-center p-2 rounded-xl bg-surface-container-low">
+<div class="w-10 h-10 rounded-full overflow-hidden mr-3 ring-2 ring-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female tech administrator with a friendly smile, clean studio lighting, wearing a minimalist black blazer, with a blurred high-tech office background. The style is modern corporate with soft shadows and high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzdnI7lDqJ4iBhUUt-oJxwr2SPnE_356_9n8byU--a8Z4BAjDNRsluUNl_ytgMcn46o8HP-NpFFpnr7SPF2GeOP2SIhDYruqjt3oqKOF5Ja37wF2ix08lMuDT0npWYvXnhxkp04Mgp_f9Zh-_z82Xu3Q3NU3Y4Q0fzD7BOgk5jh9Tq4pb_C2nSw89GPsKmggXsw0jlzDB1h_nxwvh-RhVJqXdcPTOUiADPbmkXrf2ndOvApBIlz5d0lVwD2uiqINEDcUuLT9Vm8GE"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold truncate">Elena R.</p>
+<p class="text-[10px] text-on-surface-variant truncate">System Admin</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full bg-surface-container-lowest overflow-hidden">
+<!-- Top Header -->
+<header class="h-16 flex items-center justify-between px-lg bg-surface border-b border-outline-variant/20 sticky top-0 z-10">
+<div class="flex items-center space-x-4">
+<h2 class="font-subheading text-subheading text-on-surface">System Overview</h2>
+<div class="flex items-center bg-surface-container rounded-full px-3 py-1">
+<span class="w-2 h-2 rounded-full bg-secondary mr-2 animate-pulse"></span>
+<span class="text-[10px] font-bold text-on-secondary-fixed-variant uppercase">All Systems Live</span>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer group-hover:text-primary transition-colors">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full border-2 border-white"></span>
+</div>
+<div class="h-8 w-px bg-outline-variant/40 mx-2"></div>
+<div class="flex items-center space-x-2 bg-surface-container-high hover:bg-surface-container-highest transition-colors px-4 py-2 rounded-full cursor-pointer">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="text-sm font-bold">Oct 24, 2023</span>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-lg custom-scrollbar">
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-xl">
+<!-- Card: Users -->
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-xl bg-primary-fixed">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<span class="text-xs font-bold text-secondary bg-secondary-container px-2 py-1 rounded-full">+12%</span>
+</div>
+<p class="text-on-surface-variant text-caption uppercase tracking-wider font-bold">Users</p>
+<h3 class="text-[32px] font-black leading-tight text-on-surface">1,245</h3>
+<p class="text-xs text-on-surface-variant mt-1">Active growth this month</p>
+</div>
+<!-- Card: Invitations -->
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-xl bg-secondary-container">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant" style="font-variation-settings: 'FILL' 1;">send</span>
+</div>
+<span class="text-xs font-bold text-secondary bg-secondary-container px-2 py-1 rounded-full">+8%</span>
+</div>
+<p class="text-on-surface-variant text-caption uppercase tracking-wider font-bold">Invitations</p>
+<h3 class="text-[32px] font-black leading-tight text-on-surface">892</h3>
+<p class="text-xs text-on-surface-variant mt-1">Pending approval 24h</p>
+</div>
+<!-- Card: Matches -->
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-xl bg-surface-container-highest">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="text-xs font-bold text-secondary bg-secondary-container px-2 py-1 rounded-full">+15%</span>
+</div>
+<p class="text-on-surface-variant text-caption uppercase tracking-wider font-bold">Matches</p>
+<h3 class="text-[32px] font-black leading-tight text-on-surface">456</h3>
+<p class="text-xs text-on-surface-variant mt-1">Success rate 68%</p>
+</div>
+<!-- Card: Citas -->
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-xl bg-tertiary-container">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">event</span>
+</div>
+<span class="text-xs font-bold text-primary bg-primary-fixed px-2 py-1 rounded-full">5 Upcoming</span>
+</div>
+<p class="text-on-surface-variant text-caption uppercase tracking-wider font-bold">Citas</p>
+<h3 class="text-[32px] font-black leading-tight text-on-surface">128</h3>
+<p class="text-xs text-on-surface-variant mt-1">Scheduled for this week</p>
+</div>
+</div>
+<!-- Tabs Navigation -->
+<div class="mb-lg border-b border-outline-variant/30 flex items-center space-x-8">
+<button class="tab-active py-4 text-sm uppercase tracking-widest transition-all" id="tab-resumen" onclick="switchTab('resumen')">Resumen</button>
+<button class="py-4 text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" id="tab-usuarios" onclick="switchTab('usuarios')">Usuarios</button>
+<button class="py-4 text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" id="tab-invitaciones" onclick="switchTab('invitaciones')">Invitaciones</button>
+</div>
+<!-- Tab Content: Resumen -->
+<div class="space-y-lg" id="content-resumen">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Chart Placeholder 1 -->
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/10 relative overflow-hidden h-80">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-bold text-on-surface">Invitations created</h4>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="w-full h-48 flex items-end justify-around px-4">
+<!-- Visual representation of line chart -->
+<div class="relative w-full h-full">
+<svg class="w-full h-full" viewbox="0 0 400 150">
+<path d="M0,130 C50,110 100,140 150,80 S250,20 300,50 S350,10 400,30" fill="none" stroke="#b10e6b" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="150" cy="80" fill="#b10e6b" r="4"></circle>
+<circle cx="300" cy="50" fill="#b10e6b" r="4"></circle>
+</svg>
+<div class="absolute inset-x-0 bottom-0 flex justify-between text-[10px] font-bold text-on-surface-variant uppercase mt-4">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Chart Placeholder 2 -->
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/10 relative overflow-hidden h-80">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-bold text-on-surface">Users registered</h4>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="w-full h-48 flex items-end justify-around space-x-2 px-4">
+<div class="w-8 bg-primary-fixed-dim rounded-t-lg h-[40%]"></div>
+<div class="w-8 bg-primary-fixed-dim rounded-t-lg h-[60%]"></div>
+<div class="w-8 bg-primary-fixed-dim rounded-t-lg h-[45%]"></div>
+<div class="w-8 bg-primary-container rounded-t-lg h-[85%]"></div>
+<div class="w-8 bg-primary-fixed-dim rounded-t-lg h-[30%]"></div>
+<div class="w-8 bg-primary-fixed-dim rounded-t-lg h-[50%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold text-on-surface-variant uppercase mt-4 px-4">
+<span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span><span>Week 5</span><span>Week 6</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- List 1: Citas programadas -->
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-lg">
+<h4 class="font-bold text-on-surface flex items-center">
+<span class="material-symbols-outlined mr-2 text-primary" style="font-variation-settings: 'FILL' 1;">event_available</span>
+                                Citas programadas hoy
+                            </h4>
+<a class="text-xs font-bold text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-4">
+<div class="flex items-center p-3 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/20">
+<div class="bg-surface-container-highest p-2 rounded-lg text-primary font-bold text-xs mr-4 text-center min-w-[50px]">14:30</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Coffee &amp; Architecture</p>
+<p class="text-xs text-on-surface-variant">Marco &amp; Sofia @ Starbucks Roma</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="flex items-center p-3 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/20">
+<div class="bg-surface-container-highest p-2 rounded-lg text-primary font-bold text-xs mr-4 text-center min-w-[50px]">16:00</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Museum Walk</p>
+<p class="text-xs text-on-surface-variant">Julio &amp; Ana @ MNAC</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="flex items-center p-3 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/20">
+<div class="bg-surface-container-highest p-2 rounded-lg text-primary font-bold text-xs mr-4 text-center min-w-[50px]">19:15</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Tapas Night</p>
+<p class="text-xs text-on-surface-variant">Carlos &amp; Maria @ El Pimpi</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="flex items-center p-3 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/20">
+<div class="bg-surface-container-highest p-2 rounded-lg text-primary font-bold text-xs mr-4 text-center min-w-[50px]">20:00</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Wine Tasting</p>
+<p class="text-xs text-on-surface-variant">Diego &amp; Laura @ Vinoteca</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="flex items-center p-3 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/20">
+<div class="bg-surface-container-highest p-2 rounded-lg text-primary font-bold text-xs mr-4 text-center min-w-[50px]">21:30</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Late Jazz Concert</p>
+<p class="text-xs text-on-surface-variant">Leo &amp; Elena @ Blue Note</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- List 2: Users activos hoy -->
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-lg">
+<h4 class="font-bold text-on-surface flex items-center">
+<span class="material-symbols-outlined mr-2 text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                                Users activos hoy
+                            </h4>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="Portrait of a creative young male artist, casual clothing, bright natural lighting, modern apartment studio background, professional high-end digital photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoG9cLaiucRfiAkSKiins-iUKKM08BC1KdYyEgpcPRYyZnYxceuF9Mg13cX9XjA0-CpbD3-GtT57ZvfQ3Djtkwm-ix5Tq6kEH_WdJYjhqIs8kXHhYbMqhW1DfJp9R69H2wmgpYn-MaOiC4CKLBKialItms1h5o4slNHWhR7bJVIEUVo2erGcE8aeSQWaIezL6EnVCLxOmwEJrP75YItj6Dh1IE81APTZRY0xTiPaIuWtwgFn7aBIfPYAq3E_zUhlvwDpOADzpIbJ8"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-secondary-fixed">
+<img class="w-full h-full object-cover" data-alt="Portrait of a confident young female entrepreneur, urban chic clothing, golden hour outdoor lighting, blurred city skyline background, high resolution editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxzUhM0plrfTH_gUBFx5XEnEy4KpY8IUZqAXKDeDLjCp2JDZ2OsnP7UDl15QfXiXHFnh4L8_XjigHpWvEoEbPRcPe50dzXPULuZEDIJ1OvphJ1jVV2B0LOkMQ3Hz_0i2daVzPjmWmBf6kdKwrvmK_dz-fNRoYJ5gEbSw4aI7o7l4CrelgPsvmB8QSquq5OywfTAgd2cZbC5ibVkNiFv_aTADkjfozGyJKNt4XbxCaPESm2-o3DdHOE5gT6PDo-dt9mEA8k5BYj114"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container flex items-center justify-center text-[10px] font-bold">+12</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center space-x-4 p-2 rounded-xl">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a smiling young woman with glasses, minimalist aesthetic, soft pastel colors, professional lighting, clean white background, digital high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABrFZHTE30UWFI63Azix8uDUXc9MU9A2XgoRTMfeK9fL3WkDfwr8-dWYt4N8G0cZ8nAvxzCl3AX923mnCP7VnCb86h1WvCpNbS1e8B4Yi9UXcvaiDBrcmrEctLftrlRpoVXNUpFvc2U_xh-90MnxQny4-8sdudmlHLWxjm9p2ZS1tZuxMRy2ospAzR6tcsjyScxgBlq37xYLqpYpY5PQpuwL6zxs80xWyeqPXNDEvSRrzCtVflVM9tR8ZjB6hdZiuTfYDamoRrLi0"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Valentina Gomez</p>
+<p class="text-xs text-secondary font-medium">En línea hace 2 min</p>
+</div>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">Madrid</span>
+</div>
+<div class="flex items-center space-x-4 p-2 rounded-xl">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young man in a denim jacket, urban background, bright cinematic lighting, sharp focus, professional street photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb0-c0zQW_zdB1HX-SRctQVAbZAPHxXfIrBXhh6XBHCYNeqaLM2fN2KlxlgQ_igkVbszkatHf-7Bh5Q6JOPOeo4tSHulr7alaq8bqc8CvKGb9QFqPqRcBs7jlIE1gq2vqz_pURy0My-TK6O2H0SzO81pdNouV2y3SNHyCynRy-O7_c5-e6YcN8Pw26OzMg3T1hBEstyRaEEb4r3-2XFk4vXQIqhDxvtlUwmE46qeRrFnD1Gf__l3KI86QVeGZW-IEWBIBtYiJybqk"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Mateo Ruiz</p>
+<p class="text-xs text-secondary font-medium">En línea hace 5 min</p>
+</div>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">Barcelona</span>
+</div>
+<div class="flex items-center space-x-4 p-2 rounded-xl">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a woman with curly hair, natural outdoor lighting, green park background, warm colors, professional portrait photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP3EB_vaVaZLVX-8zu0sbLfWOoNn43sAaGrIlYBi4MJV1KaKflw4NmxLWLADUYwEQ-aP7JYf0wvCBKNrQFNhQFTiNjyK_6H2mZnw1wPbnSDYzbLyqzo3_JSVC7oMaCWUSpkO0QWD6rAmvm6-E1xvz8xn3WTabVTq6pBsY-jnXDzRPUMYs2d9oOxtw2WuVdu1jmcE9_nMimFrM03r5LpAJexKsyKPBLjv-vRep53QBiWPiRT38zcbFrW9iHSJldqj61DxqnJJzY12o"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Lucia Santos</p>
+<p class="text-xs text-on-surface-variant font-medium">En línea hace 1h</p>
+</div>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">Sevilla</span>
+</div>
+<div class="flex items-center space-x-4 p-2 rounded-xl">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a smiling man in professional business attire, modern office lobby background, soft daylight, premium executive photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_cWloW-Rge2y92IpkkUOAOJRTpFVs8a53yy6soU2yla6RudXETEplpDVe7xVi66VTpKaU4VDjDoChRbnKX4aHIQ_p7gdDaudAPEglPYA7yjHUL5zmqHxLuKDK1fe9WmOASmUWKfcXhsyMTodBgtjTaY50_uO07400hI9ZOlPVF_i0cO0Zqa0d2j5xXqs3GcB9SBfiy3PdpHiSpO_1TBXslfCnLtgjFjX6IoBX155CsviZNP5WDBuGuf8ZZ0nkYg19HGNv6Yps9S8"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Adrian Castro</p>
+<p class="text-xs text-on-surface-variant font-medium">En línea hace 3h</p>
+</div>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">Valencia</span>
+</div>
+<div class="flex items-center space-x-4 p-2 rounded-xl">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young woman with a vibrant personality, bright colors, artistic studio lighting, colorful background, professional fashion photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCudCLDQg5mWt6M3qyUMpl0QKSjsNg7MaZFYF_wm4Vq1e8TAfv-IloPh6FyMlFDb_X7TIrlaBooJehoJu9LjLE9iHeLOauLCfdfWZRRbS_t75KfPc-F6Had4tEnim0Mlv02xL53gmInkl3A-0Yiz92rQc0xtuC9vavDfKZ92Ax7UpUPlCNzTc1XAyHjNhkHb6h4Ae23eg726ZcDCz_9ry_EXmu-5Mahfe9FKM-sADfPLhhd64RhCOzkKuddOba6L1_lSGztKQ8Egmo"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Isabel Lara</p>
+<p class="text-xs text-on-surface-variant font-medium">En línea hace 4h</p>
+</div>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">Malaga</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab Content: Usuarios (Hidden by default) -->
+<div class="hidden animate-in fade-in duration-300" id="content-usuarios">
+<div class="bg-white rounded-lg shadow-sm border border-outline-variant/10 overflow-hidden">
+<div class="p-lg border-b border-outline-variant/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/30 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm" placeholder="Search by name or email..." type="text"/>
+</div>
+<div class="flex items-center space-x-2">
+<button class="px-4 py-2 bg-surface-container-high rounded-lg text-sm font-bold flex items-center hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined mr-2 text-sm">filter_list</span> Filter
+                            </button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold flex items-center hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined mr-2 text-sm">add</span> Export CSV
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-[10px] uppercase tracking-widest font-bold">
+<th class="px-lg py-4 border-b border-outline-variant/10">Name</th>
+<th class="px-lg py-4 border-b border-outline-variant/10">Email</th>
+<th class="px-lg py-4 border-b border-outline-variant/10">City</th>
+<th class="px-lg py-4 border-b border-outline-variant/10">Registered</th>
+<th class="px-lg py-4 border-b border-outline-variant/10">Status</th>
+<th class="px-lg py-4 border-b border-outline-variant/10">Actions</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="hover:bg-surface-container-lowest transition-colors border-b border-outline-variant/10">
+<td class="px-lg py-4 font-bold flex items-center">
+<div class="w-8 h-8 rounded-full bg-primary-fixed mr-3 flex-shrink-0"></div>
+                                        Alejandro Ramos
+                                    </td>
+<td class="px-lg py-4 text-on-surface-variant">ale.ramos@mail.com</td>
+<td class="px-lg py-4">Madrid</td>
+<td class="px-lg py-4">12 Oct 2023</td>
+<td class="px-lg py-4">
+<span class="bg-secondary-container text-on-secondary-fixed-variant px-3 py-1 rounded-full text-[10px] font-black uppercase">Active</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center space-x-3">
+<button class="text-primary font-bold hover:underline">View</button>
+<button class="text-error font-bold hover:underline">Suspend</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors border-b border-outline-variant/10">
+<td class="px-lg py-4 font-bold flex items-center">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed mr-3 flex-shrink-0"></div>
+                                        Sofia Beltran
+                                    </td>
+<td class="px-lg py-4 text-on-surface-variant">sofia.b@service.net</td>
+<td class="px-lg py-4">Barcelona</td>
+<td class="px-lg py-4">08 Oct 2023</td>
+<td class="px-lg py-4">
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-black uppercase">Suspended</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center space-x-3">
+<button class="text-primary font-bold hover:underline">View</button>
+<button class="text-on-secondary-container font-bold hover:underline">Reactivate</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors border-b border-outline-variant/10">
+<td class="px-lg py-4 font-bold flex items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest mr-3 flex-shrink-0"></div>
+                                        Marcos Torres
+                                    </td>
+<td class="px-lg py-4 text-on-surface-variant">m.torres@work.io</td>
+<td class="px-lg py-4">Valencia</td>
+<td class="px-lg py-4">05 Oct 2023</td>
+<td class="px-lg py-4">
+<span class="bg-secondary-container text-on-secondary-fixed-variant px-3 py-1 rounded-full text-[10px] font-black uppercase">Active</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center space-x-3">
+<button class="text-primary font-bold hover:underline">View</button>
+<button class="text-error font-bold hover:underline">Suspend</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors border-b border-outline-variant/10">
+<td class="px-lg py-4 font-bold flex items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed mr-3 flex-shrink-0"></div>
+                                        Elena Pires
+                                    </td>
+<td class="px-lg py-4 text-on-surface-variant">elena.pires@mail.com</td>
+<td class="px-lg py-4">Sevilla</td>
+<td class="px-lg py-4">01 Oct 2023</td>
+<td class="px-lg py-4">
+<span class="bg-secondary-container text-on-secondary-fixed-variant px-3 py-1 rounded-full text-[10px] font-black uppercase">Active</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center space-x-3">
+<button class="text-primary font-bold hover:underline">View</button>
+<button class="text-error font-bold hover:underline">Suspend</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Tab Content: Invitaciones (Mocked as empty state for now) -->
+<div class="hidden py-xl text-center" id="content-invitaciones">
+<div class="max-w-md mx-auto">
+<span class="material-symbols-outlined text-6xl text-outline-variant mb-4">mail_lock</span>
+<h5 class="text-xl font-bold mb-2">Manage Invitations</h5>
+<p class="text-on-surface-variant mb-6">Review pending invitations and historical data. High volume detected today.</p>
+<button class="px-6 py-3 bg-primary text-white rounded-full font-bold shadow-lg hover:shadow-primary/20">Go to Review Queue</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(tabId) {
+            // Content visibility
+            document.getElementById('content-resumen').classList.add('hidden');
+            document.getElementById('content-usuarios').classList.add('hidden');
+            document.getElementById('content-invitaciones').classList.add('hidden');
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+
+            // Tab active styling
+            const tabs = ['resumen', 'usuarios', 'invitaciones'];
+            tabs.forEach(id => {
+                const tabEl = document.getElementById('tab-' + id);
+                if (id === tabId) {
+                    tabEl.classList.add('tab-active');
+                    tabEl.classList.remove('text-on-surface-variant');
+                } else {
+                    tabEl.classList.remove('tab-active');
+                    tabEl.classList.add('text-on-surface-variant');
+                }
+            });
+        }
+
+        // Micro-interactions for table rows
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.classList.add('scale-[1.002]');
+            });
+            row.addEventListener('mouseleave', () => {
+                row.classList.remove('scale-[1.002]');
+            });
+        });
+    </script>
+</body></html>

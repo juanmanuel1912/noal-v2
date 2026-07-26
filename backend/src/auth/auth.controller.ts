@@ -1,41 +1,42 @@
-import { Body, Controller, Post } from "@nestjs/common";
-import { IsString } from "class-validator";
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  HttpCode,
+  Post,
+} from "@nestjs/common";
+import {
+  loginSchema,
+  registrationSchema,
+  type LoginInput,
+  type RegistrationInput,
+} from "shared-validation";
+import { ZodValidationPipe } from "../common/zod-validation.pipe";
 import { AuthService } from "./auth.service";
-
-class SendOtpDto {
-  @IsString()
-  phone!: string;
-}
-
-class VerifyOtpDto {
-  @IsString()
-  phone!: string;
-
-  @IsString()
-  otp!: string;
-}
-
-class RefreshDto {
-  @IsString()
-  refreshToken!: string;
-}
 
 @Controller("auth")
 export class AuthController {
-  constructor(private authService: AuthService) {}
+  constructor(private readonly authService: AuthService) {}
 
-  @Post("send-otp")
-  sendOtp(@Body() body: SendOtpDto) {
-    return this.authService.sendOtp(body.phone);
+  @Post("register")
+  register(
+    @Body(new ZodValidationPipe(registrationSchema)) body: RegistrationInput,
+  ) {
+    return this.authService.register(body.email, body.password);
   }
 
-  @Post("verify-otp")
-  verifyOtp(@Body() body: VerifyOtpDto) {
-    return this.authService.verifyOtp(body.phone, body.otp);
+  @Post("login")
+  @HttpCode(200)
+  login(@Body(new ZodValidationPipe(loginSchema)) body: LoginInput) {
+    return this.authService.login(body.email, body.password);
   }
 
   @Post("refresh")
-  refresh(@Body() body: RefreshDto) {
+  @HttpCode(200)
+  refresh(@Body() body: { refreshToken?: string }) {
+    if (!body?.refreshToken || typeof body.refreshToken !== "string") {
+      throw new BadRequestException("refreshToken is required");
+    }
     return this.authService.refreshToken(body.refreshToken);
   }
 }

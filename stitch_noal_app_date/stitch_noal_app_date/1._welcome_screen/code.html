@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>NOAL - Welcome</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "tertiary": "#136b00",
+                    "on-background": "#151c27",
+                    "primary-fixed": "#ffd9e4",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#022100",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-primary": "#ffb0cd",
+                    "inverse-surface": "#2a313d",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#574048",
+                    "primary": "#b10e6b",
+                    "surface-variant": "#dce2f3",
+                    "tertiary-fixed": "#84fd64",
+                    "inverse-on-surface": "#ebf1ff",
+                    "primary-fixed-dim": "#ffb0cd",
+                    "outline-variant": "#debec8",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#3e0022",
+                    "on-tertiary-fixed-variant": "#0d5300",
+                    "surface-dim": "#d3daea",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary": "#006c49",
+                    "on-surface": "#151c27",
+                    "surface-container-high": "#e2e8f8",
+                    "surface-container": "#e7eefe",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#f8ffef",
+                    "tertiary-container": "#1b8700",
+                    "tertiary-fixed-dim": "#68e04b",
+                    "primary-container": "#d23284",
+                    "on-primary-container": "#fffbff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#002113",
+                    "surface-tint": "#b4136d",
+                    "on-primary-fixed-variant": "#8c0053",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline": "#8b7079",
+                    "background": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "container-margin": "20px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body": ["Inter"],
+                    "subheading": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .bg-vibrant-gradient {
+            background: linear-gradient(135deg, #b10e6b 0%, #d23284 50%, #ffb0cd 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .animate-float {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .delay-1 { animation-delay: 1s; }
+        .delay-2 { animation-delay: 2s; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- Hero Content Canvas -->
+<main class="flex-grow relative flex flex-col items-center justify-center overflow-hidden bg-vibrant-gradient">
+<!-- Atmospheric Background Elements -->
+<div class="absolute inset-0 z-0">
+<div class="absolute top-[-10%] right-[-10%] w-[300px] h-[300px] bg-primary-container rounded-full blur-[120px] opacity-40"></div>
+<div class="absolute bottom-[-5%] left-[-5%] w-[250px] h-[250px] bg-secondary-fixed rounded-full blur-[100px] opacity-30"></div>
+</div>
+<!-- Animated Floating Social "Bubbles" for Context -->
+<div class="absolute top-20 left-10 animate-float delay-1 hidden md:block">
+<div class="glass-card p-sm rounded-xl shadow-lg flex items-center gap-xs">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a cheerful person with warm lighting and a natural smile, set against a soft blurred urban background. The aesthetic is high-quality digital photography with a vibrant, modern tone that reflects a social-first app experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeu_ZmBYkm0B1F6pJeQCvl72sC13MwQEWXEp1JjWwxuoICK64Tk0GNSNnaZgcQSmjbVb38uFrIMFUAhzFUEnxRFun_Hmwf-7JIUgftryWNztKBIGvhuMmLPUPae-KlSs9_0ozcorHPXwvgKbJTFREu_MDfRT7VardTZYdKFziUCZD0ZADcUtjG8tX6w5qXDtcuDnxR_L_G5QAgTyH0u3zRgE4wOv2WJ9GSQVO0shhcQW-nmiHk2D8Rg88XfzC_TYkAhSRmPDTXJko"/>
+</div>
+<div class="text-white">
+<p class="font-caption text-caption opacity-90">Joined Dinner</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-40 right-10 animate-float delay-2 hidden md:block">
+<div class="glass-card p-sm rounded-xl shadow-lg flex items-center gap-xs">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young professional laughing, featuring soft daylight and high-contrast colors. The background is a minimalist coffee shop. The image quality is sharp, emphasizing a friendly and welcoming social atmosphere for an event-based application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzpBnmtL1_h9H9_QfstzHrk93tPqQ8Zae_vQVHvn_zzgeVytaQpCYpCZjxE3hFQcUuHFEIQJFPlI2uD2IGeuGzdoonduDXeCbMiFzto7btyfLtyarpmEELD4rprGzDfkQ5PpwUQGupIN5KTNcrO8zJmyQwpkGEcwJlqlRk0FBZjagts2zp8DqyMa7HRLHiNc_D4HMu6gg97H8-bc-P_Bx6Z1iRiNsGDXjl5hDMPUEZHkESDZpFpQhbBUnqPk9yqrxoCH--ttb6B9c"/>
+</div>
+<div class="text-white">
+<p class="font-caption text-caption opacity-90">Matches found!</p>
+</div>
+</div>
+</div>
+<!-- Main Identity Section -->
+<div class="relative z-10 w-full max-w-lg px-container-margin text-center flex flex-col items-center">
+<!-- App Logo (Based on TopAppBar style_brand_logo) -->
+<div class="mb-lg flex items-center justify-center">
+<div class="w-24 h-24 bg-white rounded-[32px] shadow-xl flex items-center justify-center mb-md scale-110 transform hover:scale-125 transition-transform duration-500 cursor-pointer">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary">N</span>
+</div>
+</div>
+<!-- Headlines -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary-container mb-xs tracking-tight md:font-headline-lg md:text-headline-lg">
+                NOAL
+            </h1>
+<p class="text-on-primary-container opacity-90 font-subheading text-body mb-xl max-w-sm">
+                Where every invitation leads to a new connection.
+            </p>
+<!-- CTA Actions -->
+<div class="w-full space-y-md">
+<!-- Primary Action -->
+<button class="w-full h-14 bg-white text-primary font-bold rounded-2xl shadow-lg active:scale-95 transition-all duration-150 flex items-center justify-center gap-xs group" onclick="console.log('Get Started')">
+<span class="font-body text-body">Get Started</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<!-- Secondary Action -->
+<button class="w-full h-14 glass-card text-white font-semibold rounded-2xl active:scale-95 transition-all duration-150 border border-white/30" onclick="console.log('Log In')">
+<span class="font-body text-body">Log in</span>
+</button>
+</div>
+<!-- Footer Small Print -->
+<div class="mt-xl">
+<p class="font-caption text-caption text-white/70">
+                    By continuing you agree to our <a class="underline font-semibold text-white" href="#">Terms of Service</a>
+</p>
+</div>
+</div>
+<!-- Visual Anchor (Bottom Image) -->
+<div class="absolute bottom-0 w-full md:max-w-2xl px-container-margin opacity-40">
+<img class="w-full h-auto object-cover rounded-t-3xl shadow-2xl translate-y-12" data-alt="A stylized group of diverse, happy people interacting at a vibrant outdoor social event. The art style is modern with soft gradients and clean lines, mirroring the app's pink and white color palette. The lighting is golden-hour, creating a celebratory and inclusive atmosphere for networking and meeting new people." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWpdpZn2tqhVaozJyrDgqS4SyLYxGBs5wjP2QDC18xiWjXnq7XiJo24gEsb0NjjZC3_3E0W-TGhGNKrvW22RSPFexEubbgdMO4tpQXiQWaoTO_kAgXiBT51uABgpYWL9ZrzfYcDGkKj4NVARe1PI31JlrSp4PpLHyQvMsxQ70erLlMOdxrIXKbvZ11--tkG7soUwE4g8v7PUiQfjRKdd4LkIqOLmef3JLMKmQ5ZLUFtN4lrXmjj2kARK5dA1ea5I_4ObL_la6zJp0"/>
+</div>
+</main>
+<!-- Navigation Shell (Suppressed for Onboarding/Welcome per rules) -->
+<!-- The shared components TopAppBar and BottomNavBar are omitted here because this is an onboarding/welcome splash screen, as per the "Shell Visibility & Relevance" filter. -->
+<script>
+        // Micro-interaction for hover/active states if needed beyond Tailwind
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Simple parallax effect for floating bubbles
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.querySelectorAll('.animate-float').forEach(el => {
+                const shiftX = (x - 0.5) * 40;
+                const shiftY = (y - 0.5) * 40;
+                el.style.transform = `translate(${shiftX}px, ${shiftY}px)`;
+            });
+        });
+    </script>
+</body></html>

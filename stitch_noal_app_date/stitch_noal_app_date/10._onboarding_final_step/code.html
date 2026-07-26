@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding - Final Preferences</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "tertiary": "#136b00",
+                    "on-background": "#151c27",
+                    "primary-fixed": "#ffd9e4",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#022100",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-primary": "#ffb0cd",
+                    "inverse-surface": "#2a313d",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#574048",
+                    "primary": "#b10e6b",
+                    "surface-variant": "#dce2f3",
+                    "tertiary-fixed": "#84fd64",
+                    "inverse-on-surface": "#ebf1ff",
+                    "primary-fixed-dim": "#ffb0cd",
+                    "outline-variant": "#debec8",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#3e0022",
+                    "on-tertiary-fixed-variant": "#0d5300",
+                    "surface-dim": "#d3daea",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary": "#006c49",
+                    "on-surface": "#151c27",
+                    "surface-container-high": "#e2e8f8",
+                    "surface-container": "#e7eefe",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#f8ffef",
+                    "tertiary-container": "#1b8700",
+                    "tertiary-fixed-dim": "#68e04b",
+                    "primary-container": "#d23284",
+                    "on-primary-container": "#fffbff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#002113",
+                    "surface-tint": "#b4136d",
+                    "on-primary-fixed-variant": "#8c0053",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline": "#8b7079",
+                    "background": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "container-margin": "20px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body": ["Inter"],
+                    "subheading": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+            color: #151c27;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-switch {
+            appearance: none;
+            width: 48px;
+            height: 24px;
+            background: #E5E7EB;
+            border-radius: 999px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .custom-switch:checked {
+            background: #b10e6b;
+        }
+        .custom-switch::before {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .custom-switch:checked::before {
+            transform: translateX(24px);
+        }
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #b10e6b;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 4px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .slider-thumb::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: #b10e6b;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 4px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex flex-col items-center">
+<!-- Top App Bar (Suppressing back button as it's the final step) -->
+<header class="flex items-center justify-between px-container-margin h-14 w-full sticky top-0 z-50 bg-surface dark:bg-on-background">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back" style="cursor:pointer">arrow_back</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary">NOAL</span>
+</div>
+<div class="w-10"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="w-full max-w-md px-container-margin py-xl flex flex-col gap-xl flex-grow">
+<!-- Progress Indicator -->
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-end">
+<span class="font-caption text-caption text-primary font-bold">Step 7 of 7</span>
+<span class="font-caption text-caption text-on-surface-variant">Almost there!</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full rounded-full transition-all duration-700 ease-out" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Header -->
+<div class="space-y-sm">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Final Touches</h1>
+<p class="font-body text-body text-on-surface-variant">Customize how you'd like to experience the community and stay connected with matches.</p>
+</div>
+<!-- Preferences Grid -->
+<div class="flex flex-col gap-lg">
+<!-- Notification Section -->
+<section class="bg-surface-container-lowest p-md rounded-xl shadow-sm space-y-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<h2 class="font-subheading text-body font-bold text-on-surface">Notifications</h2>
+</div>
+<div class="space-y-lg pt-sm">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body text-body font-semibold text-on-surface">New Invites</p>
+<p class="font-caption text-caption text-on-surface-variant">Get notified when someone invites you</p>
+</div>
+<input checked="" class="custom-switch" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body text-body font-semibold text-on-surface">Direct Messages</p>
+<p class="font-caption text-caption text-on-surface-variant">When matches want to chat</p>
+</div>
+<input checked="" class="custom-switch" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between opacity-60">
+<div>
+<p class="font-body text-body font-semibold text-on-surface">Weekly Digest</p>
+<p class="font-caption text-caption text-on-surface-variant">Popular events in your area</p>
+</div>
+<input class="custom-switch" type="checkbox"/>
+</div>
+</div>
+</section>
+<!-- Discovery Range -->
+<section class="bg-surface-container-lowest p-md rounded-xl shadow-sm space-y-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="distance">distance</span>
+<h2 class="font-subheading text-body font-bold text-on-surface">Discovery Distance</h2>
+</div>
+<span class="text-primary font-bold font-body" id="range-value">25 km</span>
+</div>
+<div class="py-md">
+<input class="w-full h-2 bg-surface-container-highest rounded-full appearance-none cursor-pointer slider-thumb" id="distance-range" max="100" min="1" type="range" value="25"/>
+<div class="flex justify-between mt-sm text-on-surface-variant font-caption text-caption">
+<span>1 km</span>
+<span>100 km</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">We'll suggest matches and events within this radius of your current location.</p>
+</section>
+<!-- Map Preview (Contextual decoration) -->
+<div class="relative h-32 rounded-xl overflow-hidden shadow-sm group">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A stylized minimalist vector map of a vibrant modern city neighborhood featuring clean streets, parks in soft green tones, and a subtle glowing pink pulse circle indicating a search radius. The aesthetic is professional, architectural, and follows a light-mode color palette with high contrast and generous whitespace." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBktDPE42E0ZeUUsnT-CXSkACe9jSpQqTjEzTbTMT04sEjejLE9_oDs6SUWHU3QlgCqtOJz285a-usNksv8Y-BNTukW3jtAtvvxpXBMQLxC1vuobuV5J1uKMOOH3fYC3xnDan-cECcJNeeyw_cwmOTxjVd-llIFtn_3SeuIfqLOTB6hb8yJfOcMh18aRWEDIzdo20d-1TGfXI95IRWd-9vrWvFDmaB0JVB_z5nfwRgTcHC-SVD-sQdoAUiw0IxNZg225v_XB04Jmes')"></div>
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center">
+<div class="bg-white/90 backdrop-blur-sm px-md py-xs rounded-full flex items-center gap-xs shadow-md">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="my_location" style="font-size: 16px;">my_location</span>
+<span class="text-xs font-bold text-on-surface">San Francisco, CA</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacer -->
+<div class="flex-grow"></div>
+<!-- Actions -->
+<div class="pt-lg flex flex-col gap-md">
+<button class="w-full h-14 bg-primary text-on-primary font-bold rounded-xl shadow-lg active:scale-95 transition-transform duration-150 flex items-center justify-center gap-sm" onclick="handleFinish()">
+                Finish Onboarding
+                <span class="material-symbols-outlined" data-icon="celebration">celebration</span>
+</button>
+<p class="text-center font-caption text-caption text-on-surface-variant px-md">
+                By clicking finish, you agree to our Community Guidelines and Privacy Policy.
+            </p>
+</div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        const range = document.getElementById('distance-range');
+        const rangeValue = document.getElementById('range-value');
+
+        range.addEventListener('input', (e) => {
+            rangeValue.innerText = `${e.target.value} km`;
+        });
+
+        function handleFinish() {
+            // Success animation or redirect logic
+            const btn = document.querySelector('button');
+            btn.innerHTML = 'Creating Profile...';
+            btn.classList.add('opacity-80');
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                // Mimic success state
+                document.body.style.opacity = '0';
+                document.body.style.transition = 'opacity 0.5s ease-out';
+                setTimeout(() => {
+                   window.location.reload(); // Placeholder for redirect
+                }, 500);
+            }, 1200);
+        }
+    </script>
+</body></html>

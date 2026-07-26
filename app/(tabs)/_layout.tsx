@@ -7,22 +7,30 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: '#09090b',
-          borderTopColor: '#27272a',
+          backgroundColor: '#FFFFFF',
+          borderTopColor: '#E5E7EB',
           borderTopWidth: 0.5,
           height: 60,
           paddingBottom: 8,
         },
-        tabBarActiveTintColor: '#ec4899',
-        tabBarInactiveTintColor: '#52525b',
+        tabBarActiveTintColor: '#EC4899',
+        tabBarInactiveTintColor: '#6B7280',
         tabBarLabelStyle: { fontSize: 11 },
+        sceneStyle: { backgroundColor: '#F9FAFB' },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Discover',
-          tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>✦</Text>,
+          title: 'Home',
+          tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>⌂</Text>,
+        }}
+      />
+      <Tabs.Screen
+        name="invitations"
+        options={{
+          title: 'Invitations',
+          tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>✉</Text>,
         }}
       />
       <Tabs.Screen

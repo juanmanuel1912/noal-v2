@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "tertiary": "#136b00",
+                    "on-background": "#151c27",
+                    "primary-fixed": "#ffd9e4",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#022100",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-primary": "#ffb0cd",
+                    "inverse-surface": "#2a313d",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#574048",
+                    "primary": "#b10e6b",
+                    "surface-variant": "#dce2f3",
+                    "tertiary-fixed": "#84fd64",
+                    "inverse-on-surface": "#ebf1ff",
+                    "primary-fixed-dim": "#ffb0cd",
+                    "outline-variant": "#debec8",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#3e0022",
+                    "on-tertiary-fixed-variant": "#0d5300",
+                    "surface-dim": "#d3daea",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary": "#006c49",
+                    "on-surface": "#151c27",
+                    "surface-container-high": "#e2e8f8",
+                    "surface-container": "#e7eefe",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#f8ffef",
+                    "tertiary-container": "#1b8700",
+                    "tertiary-fixed-dim": "#68e04b",
+                    "primary-container": "#d23284",
+                    "on-primary-container": "#fffbff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#002113",
+                    "surface-tint": "#b4136d",
+                    "on-primary-fixed-variant": "#8c0053",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline": "#8b7079",
+                    "background": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "container-margin": "20px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body": ["Inter"],
+                    "subheading": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center justify-start overflow-x-hidden">
+<!-- Top Navigation Header (Suppressed as per rules for transactional screens, but NOAL branding remains) -->
+<header class="flex items-center justify-between px-container-margin h-14 w-full sticky top-0 z-50 bg-surface">
+<div class="flex items-center">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary">NOAL</span>
+</div>
+</header>
+<main class="flex-1 w-full max-w-md px-container-margin flex flex-col justify-center items-center pb-12">
+<!-- Welcome Section -->
+<div class="w-full mb-xl">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">Welcome back</h1>
+<p class="font-body text-body text-on-surface-variant">Enter your phone number to sign in or create an account.</p>
+</div>
+<!-- Login Card -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-lg flex flex-col gap-md">
+<!-- Input Cluster -->
+<div class="flex flex-col gap-base">
+<label class="font-caption text-caption text-outline ml-base">Phone Number</label>
+<div class="flex gap-xs">
+<!-- Country Picker -->
+<div class="relative min-w-[80px]">
+<select class="w-full h-[56px] pl-md pr-xl bg-surface-container-low border border-outline-variant rounded-xl appearance-none font-body text-body focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+<option value="+1">+1</option>
+<option value="+44">+44</option>
+<option value="+91">+91</option>
+<option value="+61">+61</option>
+</select>
+<div class="absolute right-xs top-1/2 -translate-y-1/2 pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Number Input -->
+<div class="flex-1 relative">
+<input class="w-full h-[56px] px-md bg-surface-container-low border border-outline-variant rounded-xl font-body text-body placeholder:text-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" placeholder="000-000-0000" type="tel"/>
+</div>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full h-[56px] bg-primary text-on-primary font-body text-body font-bold rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-xs">
+                Send Code
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<!-- Terms & Privacy -->
+<p class="font-caption text-caption text-on-surface-variant text-center mt-sm px-md">
+                By continuing, you agree to NOAL's <a class="text-primary font-semibold" href="#">Terms of Service</a> and <a class="text-primary font-semibold" href="#">Privacy Policy</a>.
+            </p>
+</div>
+<!-- Social login alternative (Visual Polish) -->
+<div class="w-full mt-xl flex flex-col gap-md">
+<div class="flex items-center gap-md">
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+<span class="font-caption text-caption text-outline">or continue with</span>
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<button class="h-[48px] border border-outline-variant rounded-xl flex items-center justify-center gap-sm bg-surface hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">account_circle</span>
+<span class="font-caption text-caption">Google</span>
+</button>
+<button class="h-[48px] border border-outline-variant rounded-xl flex items-center justify-center gap-sm bg-surface hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">apps</span>
+<span class="font-caption text-caption">Apple</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer Decorative Area -->
+<div class="w-full mt-auto p-xl flex justify-center opacity-40">
+<div class="flex gap-xl">
+<!-- Placeholder for brand visual cohesion -->
+<div class="w-24 h-24 rounded-full bg-primary-container blur-3xl absolute -bottom-10 -left-10"></div>
+<div class="w-32 h-32 rounded-full bg-secondary-container blur-3xl absolute -bottom-16 -right-10"></div>
+</div>
+</div>
+<!-- Background Atmospheric Elements -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-primary/5 blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-secondary/5 blur-[100px]"></div>
+</div>
+<script>
+        // Simple micro-interaction for input focus
+        const phoneInput = document.querySelector('input[type="tel"]');
+        const countrySelect = document.querySelector('select');
+        
+        phoneInput.addEventListener('focus', () => {
+            phoneInput.parentElement.classList.add('scale-[1.01]');
+            phoneInput.parentElement.style.transition = 'transform 0.2s ease-out';
+        });
+
+        phoneInput.addEventListener('blur', () => {
+            phoneInput.parentElement.classList.remove('scale-[1.01]');
+        });
+
+        // Basic validation styling for phone number
+        phoneInput.addEventListener('input', (e) => {
+            const value = e.target.value.replace(/\D/g, '');
+            if (value.length > 10) {
+                e.target.value = value.slice(0, 10);
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>NOAL - Onboarding Step 3</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-card {
+            border-color: #b10e6b !important;
+            background-color: #ffd9e4 !important;
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(177, 14, 107, 0.1), 0 4px 6px -2px rgba(177, 14, 107, 0.05);
+        }
+        .active-card .icon-container {
+            color: #b10e6b !important;
+        }
+        .step-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "tertiary": "#136b00",
+                        "on-background": "#151c27",
+                        "primary-fixed": "#ffd9e4",
+                        "surface": "#f9f9ff",
+                        "on-tertiary-fixed": "#022100",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "inverse-primary": "#ffb0cd",
+                        "inverse-surface": "#2a313d",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#574048",
+                        "primary": "#b10e6b",
+                        "surface-variant": "#dce2f3",
+                        "tertiary-fixed": "#84fd64",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary-fixed-dim": "#ffb0cd",
+                        "outline-variant": "#debec8",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#3e0022",
+                        "on-tertiary-fixed-variant": "#0d5300",
+                        "surface-dim": "#d3daea",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dce2f3",
+                        "secondary": "#006c49",
+                        "on-surface": "#151c27",
+                        "surface-container-high": "#e2e8f8",
+                        "surface-container": "#e7eefe",
+                        "on-secondary-container": "#00714d",
+                        "on-tertiary-container": "#f8ffef",
+                        "tertiary-container": "#1b8700",
+                        "tertiary-fixed-dim": "#68e04b",
+                        "primary-container": "#d23284",
+                        "on-primary-container": "#fffbff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#002113",
+                        "surface-tint": "#b4136d",
+                        "on-primary-fixed-variant": "#8c0053",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "outline": "#8b7079",
+                        "background": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "md": "16px",
+                        "container-margin": "20px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body": ["Inter"],
+                        "subheading": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "subheading": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="bg-surface dark:bg-on-background flex items-center justify-between px-container-margin h-14 w-full sticky top-0 z-50">
+<button class="text-primary dark:text-primary-fixed flex items-center justify-center p-2 rounded-full hover:bg-surface-container transition-all duration-150 active:scale-95">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary dark:text-primary-fixed">NOAL</span>
+<div class="w-10"></div> <!-- Placeholder for balance -->
+</header>
+<main class="flex-grow flex flex-col px-container-margin pt-xl pb-32">
+<!-- Progress Indicator -->
+<div class="mb-lg">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Step 3 of 7</span>
+<span class="font-caption text-caption text-primary font-bold">Gender Identity</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 42.85%;"></div>
+</div>
+</div>
+<!-- Headline Section -->
+<div class="mb-xl">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-sm">How do you identify?</h1>
+<p class="font-body text-body text-on-surface-variant">Choose the option that best represents you to help us find the most relevant connections.</p>
+</div>
+<!-- Gender Selection Grid -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Man Card -->
+<button class="gender-card group flex items-center justify-between p-lg bg-surface-container-lowest border-2 border-transparent rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] step-transition text-left w-full hover:border-outline-variant" onclick="selectGender(this)">
+<div class="flex items-center gap-md">
+<div class="icon-container w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant step-transition">
+<span class="material-symbols-outlined text-[28px]">male</span>
+</div>
+<div>
+<span class="font-subheading text-subheading text-on-surface block">Man</span>
+<span class="font-caption text-caption text-on-surface-variant">He/Him</span>
+</div>
+</div>
+<div class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center step-transition">
+<div class="inner-dot w-3 h-3 rounded-full bg-primary scale-0 step-transition"></div>
+</div>
+</button>
+<!-- Woman Card -->
+<button class="gender-card group flex items-center justify-between p-lg bg-surface-container-lowest border-2 border-transparent rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] step-transition text-left w-full hover:border-outline-variant" onclick="selectGender(this)">
+<div class="flex items-center gap-md">
+<div class="icon-container w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant step-transition">
+<span class="material-symbols-outlined text-[28px]">female</span>
+</div>
+<div>
+<span class="font-subheading text-subheading text-on-surface block">Woman</span>
+<span class="font-caption text-caption text-on-surface-variant">She/Her</span>
+</div>
+</div>
+<div class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center step-transition">
+<div class="inner-dot w-3 h-3 rounded-full bg-primary scale-0 step-transition"></div>
+</div>
+</button>
+<!-- Other Card -->
+<button class="gender-card group flex items-center justify-between p-lg bg-surface-container-lowest border-2 border-transparent rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] step-transition text-left w-full hover:border-outline-variant" onclick="selectGender(this)">
+<div class="flex items-center gap-md">
+<div class="icon-container w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant step-transition">
+<span class="material-symbols-outlined text-[28px]">transgender</span>
+</div>
+<div>
+<span class="font-subheading text-subheading text-on-surface block">Other</span>
+<span class="font-caption text-caption text-on-surface-variant">Prefer to specify</span>
+</div>
+</div>
+<div class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center step-transition">
+<div class="inner-dot w-3 h-3 rounded-full bg-primary scale-0 step-transition"></div>
+</div>
+</button>
+</div>
+<div class="mt-lg flex items-center justify-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span class="font-caption text-caption">This info will be visible on your profile</span>
+</div>
+</main>
+<!-- Fixed Bottom Action Area -->
+<footer class="fixed bottom-0 left-0 w-full p-container-margin bg-gradient-to-t from-background via-background to-transparent z-40">
+<button class="w-full h-14 bg-outline-variant text-on-tertiary font-bold rounded-xl shadow-lg transition-all duration-300 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="next-button">
+            Continue
+        </button>
+</footer>
+<script>
+        function selectGender(element) {
+            // Remove active class from all cards
+            document.querySelectorAll('.gender-card').forEach(card => {
+                card.classList.remove('active-card');
+                card.querySelector('.radio-indicator').classList.remove('border-primary');
+                card.querySelector('.radio-indicator').classList.add('border-outline-variant');
+                card.querySelector('.inner-dot').classList.remove('scale-100');
+                card.querySelector('.inner-dot').classList.add('scale-0');
+            });
+
+            // Add active class to clicked card
+            element.classList.add('active-card');
+            element.querySelector('.radio-indicator').classList.remove('border-outline-variant');
+            element.querySelector('.radio-indicator').classList.add('border-primary');
+            element.querySelector('.inner-dot').classList.remove('scale-0');
+            element.querySelector('.inner-dot').classList.add('scale-100');
+
+            // Enable next button
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('bg-outline-variant');
+            nextBtn.classList.add('bg-primary');
+        }
+    </script>
+</body></html>

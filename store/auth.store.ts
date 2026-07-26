@@ -1,72 +1,57 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";
 
-interface AuthState {
-  token: string | null;
-  hasCompletedOnboarding: boolean;
-  isHydrated: boolean;
+// Keys match what lib/api.ts reads for the Authorization header / refresh flow.
+const ACCESS_TOKEN_KEY = "access_token";
+const REFRESH_TOKEN_KEY = "refresh_token";
 
+interface AuthState {
+  accessToken: string | null;
+  refreshToken: string | null;
+  isAuthenticated: boolean;
+  isHydrated: boolean;
   setTokens: (access: string, refresh: string) => Promise<void>;
-  setOnboardingComplete: () => Promise<void>;
   logout: () => Promise<void>;
   hydrate: () => Promise<void>;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
-  token: null,
-  hasCompletedOnboarding: false,
+  accessToken: null,
+  refreshToken: null,
+  isAuthenticated: false,
   isHydrated: false,
 
   setTokens: async (access, refresh) => {
-    await SecureStore.setItemAsync("access_token", access);
-    await SecureStore.setItemAsync("refresh_token", refresh);
-    set({ token: access });
-  },
-
-  setOnboardingComplete: async () => {
-    // Use both storages for reliability
-    await AsyncStorage.setItem("onboarding_done", "true");
-    await SecureStore.setItemAsync("onboarding_done", "true");
-    set({ hasCompletedOnboarding: true });
+    await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, access);
+    await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, refresh);
+    set({ accessToken: access, refreshToken: refresh, isAuthenticated: true });
   },
 
   logout: async () => {
-    await SecureStore.deleteItemAsync("access_token");
-    await SecureStore.deleteItemAsync("refresh_token");
-    await SecureStore.deleteItemAsync("onboarding_done");
-    await AsyncStorage.removeItem("onboarding_done");
-    set({ token: null, hasCompletedOnboarding: false, isHydrated: false });
+    await SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY);
+    await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY);
+    set({ accessToken: null, refreshToken: null, isAuthenticated: false });
   },
 
   hydrate: async () => {
     try {
-      const [token, onboardingSecure, onboardingAsync] = await Promise.all([
-        SecureStore.getItemAsync("access_token"),
-        SecureStore.getItemAsync("onboarding_done"),
-        AsyncStorage.getItem("onboarding_done"),
+      const [access, refresh] = await Promise.all([
+        SecureStore.getItemAsync(ACCESS_TOKEN_KEY),
+        SecureStore.getItemAsync(REFRESH_TOKEN_KEY),
       ]);
-
-      const onboarding =
-        onboardingSecure === "true" || onboardingAsync === "true";
-
-      console.log(
-        "Hydrated — token:",
-        !!token,
-        "secure:",
-        onboardingSecure,
-        "async:",
-        onboardingAsync,
-      );
-
       set({
-        token: token ?? null,
-        hasCompletedOnboarding: onboarding,
+        accessToken: access,
+        refreshToken: refresh,
+        isAuthenticated: Boolean(access && refresh),
         isHydrated: true,
       });
-    } catch (e) {
-      console.error("Hydration failed:", e);
-      set({ isHydrated: true });
+    } catch {
+      set({
+        accessToken: null,
+        refreshToken: null,
+        isAuthenticated: false,
+        isHydrated: true,
+      });
     }
   },
 }));
